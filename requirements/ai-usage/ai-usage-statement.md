@@ -18,11 +18,11 @@ From this we derived the rule: **AI suggests and checks, the team decides and ve
 
 | Task | AI Usage | Model (plan) | Rationale |
 | :--- | :--- | :--- | :--- |
-| 2 – Stakeholder Analysis | Partial | GPT-6.2 Sol | Brainstorm stakeholders and conflicts; the team rates importance and influence. |
+| 2 – Stakeholder Analysis | Partial | GPT-6.2 Sol | Team brainstorms stakeholders and conflicts, rates importance and influence. Model digitizes sketch |
 | 3 – Requirements Sources | Partial | DeepSeek V4.1 Flash | Find candidate sources, standards and laws; every source is checked by the team. |
-| 4 – Domain Model | Partial | Claude Opus 5.5 | Brainstorm concepts and relationships; the team builds the model and fixes the terminology. |
-| 5 – Goal Model | Partial | GPT-6.2 Sol | Brainstorm goals from the PIBA; the team builds the model and checks the AND/OR refinements. |
-| 6 – Use Case Model | Partial | Claude Opus 5.5 | Brainstorm use cases and alternative flows; the team writes them and checks them against the FRs. |
+| 4 – Domain Model | Partial | Claude Opus 5.5 | Team brainstorm concepts and relationships; the builds the class model; the Ai model fixes the terminology. |
+| 5 – Goal Model | Partial | GPT-6.2 Sol | Team brainstorm goals from the PIBA; the team builds the model; the Ai model refines and checks the AND/OR refinements. |
+| 6 – Use Case Model | Partial | Claude Opus 5.5 | Team brainstorms use cases and alternative flows; the team writes them; the Ai model checks them against the FRs. |
 | 7 – Functional Requirements | Partial | GPT-6.2 Sol | Improve the wording so that each requirement is verifiable; the team derives the requirements from goals and use cases. |
 | 8 – Non-Functional Requirements | Partial | GPT-6.2 Sol | Find quality attributes and acceptance criteria; the team decides which characteristics matter. |
 | 9 – Verification and Validation | Partial | Claude Opus 5.5 | Independent review for inconsistencies; validation itself is done with real stakeholders. |
