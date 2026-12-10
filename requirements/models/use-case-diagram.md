@@ -10,6 +10,7 @@ This document summarizes the UML use case diagram and the main use cases of **Da
 ![Use Case Diagram](use-case-diagram.png)
 
 > **Open Design Notes:**
+> - Remove the actor `Video Platform?` from the diagram: import by URL is out of scope (decision E2).
 > - Maybe remove the real-time aspect?
 > - Maybe change the pausing due to HCI problems?
 > - Rename actor `User` to `Learner` and update the use case names `UC3`/`UC5` in the diagram (terminology decisions E1a/E1b, see `OI-05` in [`../requirements/functional.md`](../requirements/functional.md)).
@@ -18,7 +19,7 @@ This document summarizes the UML use case diagram and the main use cases of **Da
 ## 2. Use Cases Overview
 
 ### UC1: Import Reference Dance Video
-Learner provides a video URL (or uploads a local video file) to add a Dance Routine.  
+Learner selects a local video file to add a Dance Routine.  
 → Detailed specification: [`../use-cases/use-case-specification-1.md`](../use-cases/use-case-specification-1.md)
 
 ### UC2: Extract Reference Poses

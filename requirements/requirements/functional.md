@@ -43,9 +43,9 @@ This document lists the functional requirements of **Dance Teacher** according t
 | :--- | :--- | :---: | :--- | :---: |
 | ✓ **FR-01** | The system shall allow the Learner to import a ReferenceVideo from a local video file. | E | UC1, G2.1 | T |
 | ✓ **FR-02** | The system shall accept at least the video format MP4. `[A]` | E | UC1, G2.1 | T |
-| **FR-03** | The system shall allow the Learner to import a ReferenceVideo by entering a video URL. | O | UC1, G2.1 | T |
+| ~~FR-03~~ | *Withdrawn (decision E2): import by URL is out of scope; only local video files are imported (FR-01).* | – | UC1 | – |
 | ✓ **FR-04** | The system shall let the Learner enter a name for the Dance Routine during import; if none is given, the system shall use the file name. | E | UC1, UC3 | T |
-| ✓ **FR-05** | If the selected file or URL cannot be read, has an unsupported format, or contains no video stream, the system shall reject the import and display an error message naming the cause. | E | UC1 | T |
+| ✓ **FR-05** | If the selected file cannot be read, has an unsupported format, or contains no video stream, the system shall reject the import and display an error message naming the cause. | E | UC1 | T |
 | **FR-06** | The system shall check the imported video for exactly one person and warn the Learner if no person or more than one person is detected in the sampled frames. | C | UC1, G2.1 | T |
 | ✓ **FR-07** | The system shall store the imported ReferenceVideo on the local device. | E | UC1, G4 | I |
 
@@ -136,7 +136,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 | :--- | :--- | :---: | :--- | :---: |
 | ✓ **FR-52** | The system shall perform pose estimation, pose comparison and rendering on the Learner's laptop without sending camera frames or poses to external servers. | E | G4, QG4 | I |
 | ✓ **FR-53** | The system shall not store the camera feed of the Learner persistently; only the Dance Routines (ReferenceVideo and ReferencePoses) shall be stored. | E | G4, QG4 | I |
-| **FR-54** | The system shall use the network only for importing a ReferenceVideo by URL (FR-03), and only when the Learner triggers this import. | C | G4, UC1 | I |
+| ~~FR-54~~ | *Withdrawn (decision E2): without URL import the system does not use the network at all (see FR-52, NFR-37, NFR-38).* | – | G4 | – |
 
 ### 2.10 Extensibility of Learning Modes (`G3.2`)
 
@@ -153,7 +153,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 
 | Use Case | Requirements |
 | :--- | :--- |
-| UC1 Import Reference Dance Video | FR-01 – FR-08, FR-54 |
+| UC1 Import Reference Dance Video | FR-01, FR-02, FR-04 – FR-08 |
 | UC2 Extract Reference Poses | FR-08 – FR-15 |
 | UC3 Select Dance Routine | FR-04, FR-15 – FR-19, FR-36, FR-50 |
 | UC4 Calibrate Camera Setup | FR-20 – FR-26 |
@@ -168,12 +168,12 @@ This document lists the functional requirements of **Dance Teacher** according t
 | :--- | :--- |
 | G1 Enable Self-Guided Dance Practice | all (root goal) |
 | G2 Provide Corrective Movement Feedback | FR-41 and FR-09 – FR-10, FR-28 – FR-31, FR-39 – FR-44 |
-| G2.1 Extract ReferencePoses | FR-01 – FR-03, FR-06 – FR-10, FR-15 |
+| G2.1 Extract ReferencePoses | FR-01, FR-02, FR-06 – FR-10, FR-15 |
 | G2.2 Track & Normalize LearnerPose | FR-22, FR-24, FR-27 – FR-30, FR-37, FR-44 |
 | G2.3 Compare Poses & Overlay Skeleton | FR-31, FR-39 – FR-40, FR-43 |
 | G3.1 Pose-by-Pose Progression | FR-11, FR-32 – FR-34, FR-38, FR-42, FR-55 |
 | G3.2 Alternative Learning Modes | FR-56 |
-| G4 Operate Locally on One Laptop | FR-07, FR-19, FR-52 – FR-54 |
+| G4 Operate Locally on One Laptop | FR-07, FR-19, FR-52, FR-53 |
 | T1 Filter & Normalize Pose Landmarks | FR-29, FR-30 |
 | T2 Ports & Adapters, T3 Strategy Pattern | architectural tasks, covered by non-functional requirements (QG3) and not stated as functional requirements |
 

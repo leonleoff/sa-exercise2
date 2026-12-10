@@ -74,7 +74,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NFR-26** | If the camera is disconnected during practice, this shall be reported within 2 s, the session shall pause, and the progress shall be kept. | OC-1 | **T:** Unplug the webcam during a session. | E | FR-26, FR-46 |
 | **NFR-27** | A Dance Routine shall be stored atomically: after a cancellation (FR-13), a failed extraction (FR-14), an application crash or a forced shutdown during extraction, 0 partial Dance Routines shall exist. | OC-1 | **T:** Kill the process at 5 random points during extraction; inspect the Dance Routine list. | E | FR-07, FR-13 – FR-15 |
 | **NFR-28** | After a restart, 100 % of previously saved Dance Routines shall load. | OC-1 | **T:** Compare the Dance Routine list before and after restart (10 Dance Routines). | E | FR-15, FR-19 |
-| **NFR-29** | Invalid imports (corrupt file, zero-byte file, audio only, wrong extension, unreadable URL, no or several persons) shall be rejected or warned in 100 % of test cases within 5 s, with a message naming the cause. The application shall not crash. | OC-1, OC-2 | **T:** Negative tests with a prepared set of at least 10 invalid files. | E | FR-05, FR-06, FR-14 |
+| **NFR-29** | Invalid imports (corrupt file, zero-byte file, audio only, wrong extension, no or several persons) shall be rejected or warned in 100 % of test cases within 5 s, with a message naming the cause. The application shall not crash. | OC-1, OC-2 | **T:** Negative tests with a prepared set of at least 10 invalid files. | E | FR-05, FR-06, FR-14 |
 
 ### 2.4 Usability (`QG1`)
 
@@ -92,8 +92,8 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 
 | ID | Requirement | Context | Verification | Prio | Trace |
 | :---- | :---- | :---- | :---- | :---: | :---- |
-| **NFR-37** | Camera frames, poses and videos shall not be sent over the network: 0 outbound connections carrying such data. The network shall only be used when the Learner triggers a URL import. | OC-1, 10 min session, network monitored | **I:** Network monitor during a session. | E | FR-52, FR-54, QG4 |
-| **NFR-38** | The pose model shall be bundled: all functions except the URL import (FR-03) shall work with the network disabled. | OC-1, network disabled | **T:** Run all essential FRs offline. | E | FR-24, FR-52, FR-54, QG4 |
+| **NFR-37** | Camera frames, poses and videos shall not be sent over the network: 0 outbound connections carrying such data. | OC-1, 10 min session, network monitored | **I:** Network monitor during a session. | E | FR-52, QG4 |
+| **NFR-38** | The pose model shall be bundled: all functions shall work with the network disabled. | OC-1, network disabled | **T:** Run all essential FRs offline. | E | FR-24, FR-52, QG4 |
 | **NFR-39** | No camera frame shall be stored persistently: after a 10 min session the file system shall contain 0 new image or video files. | OC-1 | **I:** File system diff after a session. | E | FR-53, QG4 |
 | **NFR-40** | Deleting a Dance Routine shall remove 100 % of its files (ReferenceVideo, ReferencePoses). | OC-1 | **I:** File system diff before and after deleting a Dance Routine. | E | FR-19, QG4 |
 
@@ -143,7 +143,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | 2.6 Feedback (FR-39 – FR-44) | NFR-01, NFR-02, NFR-16, NFR-18, NFR-20, NFR-21, NFR-31, NFR-33, NFR-34, NFR-35 |
 | 2.7 Timing (FR-45) | NFR-19 |
 | 2.8 Control (FR-46 – FR-51) | NFR-10, NFR-36 |
-| 2.9 Local (FR-52 – FR-54) | NFR-37 – NFR-40 |
+| 2.9 Local (FR-52, FR-53) | NFR-37 – NFR-40 |
 | 2.10 Extensibility (FR-55, FR-56) | NFR-41 – NFR-43 |
 
 ---

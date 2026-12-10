@@ -13,7 +13,7 @@ For the original project proposal, see [`../exercise-1-piba.pdf`](../exercise-1-
 ### Scope Boundaries
 
 - **In Scope:** Solo practice of short dance routines with a fixed camera and full body visible; local execution on a single laptop; ReferencePose extraction from reference videos imported by the learner; real-time skeleton overlay, pose comparison, and corrective feedback; pose-by-pose progression.
-- **Out of Scope:** Machine-learning model training, partner dancing, multiple cameras, and detailed grading of dance technique.
+- **Out of Scope:** Machine-learning model training, partner dancing, multiple cameras, detailed grading of dance technique, and importing videos by URL or from video platforms.
 
 ## Folder Structure & Navigation
 
