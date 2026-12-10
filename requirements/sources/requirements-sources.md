@@ -2,7 +2,7 @@
 
 Sources of requirements beyond the stakeholders (see [`../stakeholders/stakeholder-table.md`](../stakeholders/stakeholder-table.md)). The categories follow the lecture (SA02 Requirements Elicitation, slide 15).
 
-**Assumptions** (to be validated in [`../validation/verification-validation-report.md`](../validation/verification-validation-report.md)):
+**Assumptions** (status in [`../validation/verification-validation-report.md`](../validation/verification-validation-report.md), section 5):
 
 - **A1:** Dance Teacher runs locally. Camera images and videos do not leave the Learner's computer.
 - **A2:** Learners import their own reference videos and are responsible for having the rights to use them.
@@ -12,15 +12,18 @@ Sources of requirements beyond the stakeholders (see [`../stakeholders/stakehold
 | **RS-01** | Existing documentation | Project idea (PIBA) | Our own description of the problem, the idea and the expected benefits. | **High.** Basis for the goal model and the system scope. |
 | **RS-02** | Existing documentation | Reference videos (teaching material) | Dance videos that Learners will import, e.g. online tutorials or recordings from a class. | **Medium.** Determine requirements on file formats, video quality, camera angle and number of dancers per video. |
 | **RS-03** | Existing documentation | Documentation of pose estimation libraries, e.g. MediaPipe [1] and OpenPose [2] | MediaPipe detects 33 body landmarks in images, videos or a live camera feed; the model is downloaded and run locally [1]. OpenPose may only be used for non-commercial research [3]. | **Medium.** Shows what is feasible on a local computer and which license constraints exist. Not a technology decision. |
-| **RS-04** | Products of competitors | Just Dance, Camera Controller (Ubisoft) | A phone camera tracks the player; the closer the moves match the on-screen coach, the higher the score [4]. | **High.** Closest commercial product. Distinguishing features of Dance Teacher: own videos instead of a fixed song list, corrective feedback instead of a score. |
-| **RS-05** | Products of competitors | Video-based dance learning apps: STEEZY Studio [5], Dancer Cam [6], Dance.io [7] | Play a dance video with mirror mode, section looping and speed control, and show the learner's camera image next to it as a mirror [5][6]. | **High.** Defines the features users already expect. Dance Teacher adds automatic comparison with the reference. |
+| **RS-04** | Products of competitors | Just Dance, Camera Controller (Ubisoft) | A phone camera tracks the player; the closer the moves match the on-screen coach, the higher the score [4]. | **High.** Closest commercial product, but a game: fixed song list, one score per move, no information *which* body part is wrong. Dance Teacher differs by own ReferenceVideos, per-body-part corrections, Pose-by-Pose and Section Loop practice, and local processing on a laptop. Source for the real-time overlay idea (`G2.3`). |
+| **RS-05** | Products of competitors | Video-based dance learning apps: STEEZY Studio [5], Dancer Cam [6], Dance.io [7] | Play a dance video with mirror mode, section looping and speed control, and show the learner's camera image next to it as a mirror [5][6]. | **High.** Defines the features users already expect: mirror mode (`FR-58`, decision E5), section looping and speed control (`FR-61`, `FR-62`, decision E13). Dance Teacher adds automatic comparison with the reference. |
 | **RS-06** | Laws | EU General Data Protection Regulation (GDPR) | Camera images of persons are personal data. The GDPR does not apply to purely personal or household activities, Art. 2(2)(c) [8], as long as the data is not used commercially or made public [9]. | **Medium.** With A1, private use is likely exempt. Still guides privacy requirements, e.g. no data transfer and deletable recordings. Fully relevant if dance schools use the system. |
 | **RS-07** | Laws | German Copyright Act (UrhG), § 2 | Works of dance (choreographies), music and films are protected works [10]. | **Medium.** Reference videos are usually protected. With A2, the system keeps videos local and offers no sharing, upload or import from video platforms (decision E2). |
 | **RS-08** | Laws | EU AI Act, Annex III | AI systems that evaluate learning outcomes in educational institutions are classified as high-risk [11]. | **Low.** A private practice tool is likely not covered. Must be reassessed if dance schools use it to grade students. |
-| **RS-09** | Norms, standards | ISO 9241-110:2020, interaction principles | General principles for designing the interaction between users and interactive systems [12]. | **Low.** Checklist for usability requirements, e.g. feedback that is readable while dancing at a distance from the screen. |
-| **RS-10** | Research literature | Sigrist et al. (2013): augmented feedback in motor learning [13] | Review of visual, auditory and haptic feedback for learning movements, including when feedback during the movement helps and when it does not. | **High.** Basis for requirements on when and how feedback is given. |
+| **RS-09** | Norms, standards | ISO 9241-110:2020, interaction principles | General principles for designing the interaction between users and interactive systems [12]. | **Low.** Checklist for usability requirements, e.g. feedback that is readable while dancing at a distance from the screen (`NFR-35`) and control without the mouse (`FR-67`). |
+| **RS-10** | Research literature | Sigrist et al. (2013): augmented feedback in motor learning [13] | Review of visual, auditory and haptic feedback for learning movements, including when feedback during the movement helps and when it does not. | **High.** Basis for requirements on when and how feedback is given: live overlay in Pose-by-Pose (`UC6`) and feedback after each round in Section Loop (`FR-64`). |
 | **RS-11** | Research literature | Chan et al. (2011): VR dance training system using motion capture [14] | Dance training system based on imitating a teacher and receiving feedback; test subjects found it motivating. | **High.** Closest research system. It uses motion capture, so its accuracy cannot be assumed for a camera-only setup. |
 | **RS-12** | Quality models | ISO/IEC 25010 quality model, as presented in the lecture [15] | Product quality characteristics (e.g. performance efficiency, usability, security) and quality in use (e.g. freedom of risk). | **High.** Checklist for the non-functional requirements (Task 8), e.g. feedback delay, confidentiality of camera data, health risk mitigation. |
+| **RS-13** | Stakeholder survey | Online survey "How do you practise dancing?" with 10 dancers (learners and teachers), December 2026; anonymised results in the V&V report | How dancers practise today, which learning mode they prefer, which devices they use, how important privacy and easy setup are. | **High.** Validates goals and scenarios; led to Section Loop (E13), the solo decision (E14), `QG5` and `NFR-53`. Small, self-selected sample. |
+
+`RS-13` is a stakeholder source (it reaches `SH-03` and `SH-04` directly); it is listed here so that all inputs of the requirements are in one table.
 
 **Not applicable:** Legacy systems (Dance Teacher is a new product and replaces no existing system) and corporate strategies (student project without a company behind it).
 
@@ -46,9 +49,5 @@ All links checked on 2026-11-27.
 
 ## Notes
 
-- RS-06 to RS-08 reflect our own reading of the law, not legal advice. They are listed as assumptions in the V&V report.
-- This table was drafted with AI assistance.
-
-## Open Review Notes
-
-- **RS-04 (Just Dance):** TODO (Leo, 2026-11-27): check how similar this is.
+- RS-06 to RS-08 reflect our own reading of the law, not legal advice. They are listed as assumption `A3` in the V&V report.
+- This table was drafted with AI assistance. All links and the statements taken from them were checked by the team on 2026-11-27 (see the AI usage statement).
