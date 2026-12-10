@@ -12,24 +12,22 @@ We based the plan on the literature review by Schmid et al. (2025), *Software Ar
 2. LLM output can be wrong or invented, so every result needs human review; the team stays responsible for decisions.
 3. Open questions about real user needs cannot be answered by an LLM; they need real stakeholders (Task 9).
 
-From this we derived the rule: **AI drafts and checks, the team decides and verifies.** Tasks that depend on real stakeholders (validation) use AI only for structuring anonymised results.
+From this we derived the rule: **AI suggests and checks, the team decides and verifies.** Tasks that depend on real stakeholders (validation) use AI only for structuring anonymised results.
 
 ### 1.2 Plan per task
 
 | Task | AI Usage | Model (plan) | Rationale |
 | :--- | :--- | :--- | :--- |
-| 2 – Stakeholder Analysis | Partial | GPT-5.4 | Brainstorm stakeholders and conflicts; the team rates importance and influence. |
-| 3 – Requirements Sources | Partial | DeepSeek V4 Pro | Find candidate sources, standards and laws; every source is checked by the team. |
-| 4 – Domain Model | Yes | Claude Opus 4.7 | Propose concepts, attributes and relationships; the team fixes the terminology. |
-| 5 – Goal Model | Yes | GPT-5.4 | Derive goals and refinements from the PIBA; the team checks the logic of AND/OR refinements. |
-| 6 – Use Case Model | Yes | Claude Opus 4.7 | Draft UML use cases and flows; the team checks them against the FRs. |
-| 7 – Functional Requirements | Yes | GPT-5.4 | Formulate verifiable requirements from goals and use cases. |
-| 8 – Non-Functional Requirements | Partial | GPT-5.4 | Find quality attributes and acceptance criteria; the team decides which characteristics matter. |
-| 9 – Verification and Validation | Partial | Claude Opus 4.7 | Independent review for inconsistencies; validation itself is done with real stakeholders. |
-| 10 – Artifact Synchronization | Yes | GPT-5.4 | Consistency checks across artifacts. |
-| 11 – Organize Deliverables | Yes | DeepSeek V4 Pro | Formatting and documentation. |
-
-Alternatively, with a stretched budget, GPT 6.2 Astra and Claude Fable 5.2 could be used.
+| 2 – Stakeholder Analysis | Partial | GPT-6.2 Sol | Brainstorm stakeholders and conflicts; the team rates importance and influence. |
+| 3 – Requirements Sources | Partial | DeepSeek V4.1 Flash | Find candidate sources, standards and laws; every source is checked by the team. |
+| 4 – Domain Model | Partial | Claude Opus 5.5 | Brainstorm concepts and relationships; the team builds the model and fixes the terminology. |
+| 5 – Goal Model | Partial | GPT-6.2 Sol | Brainstorm goals from the PIBA; the team builds the model and checks the AND/OR refinements. |
+| 6 – Use Case Model | Partial | Claude Opus 5.5 | Brainstorm use cases and alternative flows; the team writes them and checks them against the FRs. |
+| 7 – Functional Requirements | Partial | GPT-6.2 Sol | Improve the wording so that each requirement is verifiable; the team derives the requirements from goals and use cases. |
+| 8 – Non-Functional Requirements | Partial | GPT-6.2 Sol | Find quality attributes and acceptance criteria; the team decides which characteristics matter. |
+| 9 – Verification and Validation | Partial | Claude Opus 5.5 | Independent review for inconsistencies; validation itself is done with real stakeholders. |
+| 10 – Artifact Synchronization | Partial | Claude Opus 5.5 | Find inconsistencies and apply the team's decisions in all files; the team reviews every change. |
+| 11 – Organize Deliverables | Yes | Claude Opus 5.5 | Formatting, layout and the consolidated PDF. |
 
 ### 1.3 Responsible use principles
 
