@@ -6,7 +6,7 @@
 - **Primary Actor:** Learner
 - **Secondary Actor:** *TODO*
 - **Goal:** *TODO*
-- **Trigger:** *TODO (included by `UC5: Practice Routine Step-by-Step`)*
+- **Trigger:** *TODO (included by `UC5: Practice Dance Routine Step-by-Step`)*
 
 ## Preconditions
 

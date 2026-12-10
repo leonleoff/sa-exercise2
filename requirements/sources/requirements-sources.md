@@ -4,13 +4,13 @@ Sources of requirements beyond the stakeholders (see [`../stakeholders/stakehold
 
 **Assumptions** (to be validated in [`../validation/verification-validation-report.md`](../validation/verification-validation-report.md)):
 
-- **A1:** Dance Teacher runs locally. Camera images and videos do not leave the user's computer.
-- **A2:** Users import their own reference videos and are responsible for having the rights to use them.
+- **A1:** Dance Teacher runs locally. Camera images and videos do not leave the Learner's computer.
+- **A2:** Learners import their own reference videos and are responsible for having the rights to use them.
 
 | ID | Category | Source | Description | Relevance |
 | :--- | :--- | :--- | :--- | :--- |
 | **RS-01** | Existing documentation | Project idea (PIBA) | Our own description of the problem, the idea and the expected benefits. | **High.** Basis for the goal model and the system scope. |
-| **RS-02** | Existing documentation | Reference videos (teaching material) | Dance videos that users will import, e.g. online tutorials or recordings from a class. | **Medium.** Determine requirements on file formats, video quality, camera angle and number of dancers per video. |
+| **RS-02** | Existing documentation | Reference videos (teaching material) | Dance videos that Learners will import, e.g. online tutorials or recordings from a class. | **Medium.** Determine requirements on file formats, video quality, camera angle and number of dancers per video. |
 | **RS-03** | Existing documentation | Documentation of pose estimation libraries, e.g. MediaPipe [1] and OpenPose [2] | MediaPipe detects 33 body landmarks in images, videos or a live camera feed; the model is downloaded and run locally [1]. OpenPose may only be used for non-commercial research [3]. | **Medium.** Shows what is feasible on a local computer and which license constraints exist. Not a technology decision. |
 | **RS-04** | Products of competitors | Just Dance, Camera Controller (Ubisoft) | A phone camera tracks the player; the closer the moves match the on-screen coach, the higher the score [4]. | **High.** Closest commercial product. Distinguishing features of Dance Teacher: own videos instead of a fixed song list, corrective feedback instead of a score. |
 | **RS-05** | Products of competitors | Video-based dance learning apps: STEEZY Studio [5], Dancer Cam [6], Dance.io [7] | Play a dance video with mirror mode, section looping and speed control, and show the learner's camera image next to it as a mirror [5][6]. | **High.** Defines the features users already expect. Dance Teacher adds automatic comparison with the reference. |

@@ -14,7 +14,7 @@
 
 ### Stakeholder Interviews
 - **Method:** Interviews asking basically the same questions as in the survey form above.
-- **Participants / Summary:** *TODO: Summarize anonymized interview feedback (e.g. learners, dance teachers/validators).*
+- **Participants / Summary:** *TODO: Summarize anonymized interview feedback (e.g. learners, dance instructors/validators).*
 
 ## 3. Identified Issues
 
@@ -28,7 +28,7 @@
 
 | ID | Statement | Status | Source / Evidence |
 | :--- | :--- | :--- | :--- |
-| **A1** | Dance Teacher runs locally; camera images and videos do not leave the user's computer. | Assumption (*TODO*) | `sources/requirements-sources.md` |
-| **A2** | Users import their own reference videos and are responsible for having the rights to use them. | Assumption (*TODO*) | `sources/requirements-sources.md` |
+| **A1** | Dance Teacher runs locally; camera images and videos do not leave the Learner's computer. | Assumption (*TODO*) | `sources/requirements-sources.md` |
+| **A2** | Learners import their own reference videos and are responsible for having the rights to use them. | Assumption (*TODO*) | `sources/requirements-sources.md` |
 | **A3** | Legal reading of GDPR, UrhG, and EU AI Act (`RS-06`–`RS-08`) is our own assessment, not legal advice. | Assumption (*TODO*) | `sources/requirements-sources.md` |
 | **A4** | Numeric thresholds marked `[A]` in `functional.md` and `non-functional.md` (formats, match threshold 80%, hold duration 0.5 s, minimum 2 poses, latency/FPS targets, etc.). | Assumption (*TODO*) | `requirements/functional.md`, `requirements/non-functional.md` |

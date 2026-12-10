@@ -6,7 +6,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 
 - the goal model ([`../models/goal-model.md`](../models/goal-model.md)): goals `G1`–`G4`, tasks `T1`–`T3`
 - the use case diagram ([`../models/use-case-diagram.md`](../models/use-case-diagram.md)): `UC1`–`UC8`
-- the domain concepts `Learner`, `ReferencePoseFile`, `ReferenceVideo`, `ReferencePose`, `LearnerPose`
+- the domain concepts `Learner`, `Dance Routine`, `ReferenceVideo`, `ReferencePose`, `LearnerPose`
 
 ### 1.1 Conventions
 
@@ -25,10 +25,10 @@ This document lists the functional requirements of **Dance Teacher** according t
 
 | Term | Meaning in this document |
 | :--- | :--- |
-| Learner | The person practicing in front of the camera (`SH-03`, actor "User" in the use case diagram) |
-| ReferenceVideo | Video of a single dancer performing the routine |
+| Learner | The person practicing in front of the camera (`SH-03`, primary actor in the use case diagram) |
+| ReferenceVideo | Video of a single dancer performing the Dance Routine |
 | ReferencePose | Key pose (skeleton) extracted from the ReferenceVideo, with timestamp and order index |
-| ReferencePoseFile | Stored, ordered collection of at least 2 ReferencePoses extracted from one ReferenceVideo, with a name |
+| Dance Routine | Stored, ordered sequence of at least 2 ReferencePoses extracted from one ReferenceVideo, with a name |
 | LearnerPose | Normalized skeleton of the Learner, extracted from a camera frame |
 | Active ReferencePose | The ReferencePose the Learner currently has to match |
 | Match | State in which the similarity between LearnerPose and the Active ReferencePose is at or above the match threshold |
@@ -44,7 +44,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 | ✓ **FR-01** | The system shall allow the Learner to import a ReferenceVideo from a local video file. | E | UC1, G2.1 | T |
 | ✓ **FR-02** | The system shall accept at least the video format MP4. `[A]` | E | UC1, G2.1 | T |
 | **FR-03** | The system shall allow the Learner to import a ReferenceVideo by entering a video URL. | O | UC1, G2.1 | T |
-| ✓ **FR-04** | The system shall let the Learner enter a name for the ReferencePoseFile during import; if none is given, the system shall use the file name. | E | UC1, UC3 | T |
+| ✓ **FR-04** | The system shall let the Learner enter a name for the Dance Routine during import; if none is given, the system shall use the file name. | E | UC1, UC3 | T |
 | ✓ **FR-05** | If the selected file or URL cannot be read, has an unsupported format, or contains no video stream, the system shall reject the import and display an error message naming the cause. | E | UC1 | T |
 | **FR-06** | The system shall check the imported video for exactly one person and warn the Learner if no person or more than one person is detected in the sampled frames. | C | UC1, G2.1 | T |
 | ✓ **FR-07** | The system shall store the imported ReferenceVideo on the local device. | E | UC1, G4 | I |
@@ -56,20 +56,20 @@ This document lists the functional requirements of **Dance Teacher** according t
 | ✓ **FR-08** | After a successful import, the system shall automatically start the extraction of ReferencePoses from the ReferenceVideo. | E | UC1 «include» UC2, G2.1 | D |
 | ✓ **FR-09** | The system shall estimate the body pose (skeleton landmarks) for the frames of the ReferenceVideo. | E | UC2, G2.1 | T |
 | ✓ **FR-10** | The system shall detect key poses in the ReferenceVideo and store each as a ReferencePose with timestamp and order index. | E | UC2, G2.1 | T |
-| ✓ **FR-11** | The system shall order the ReferencePoses of a ReferencePoseFile chronologically by their timestamp in the ReferenceVideo. | E | UC2, G3.1 | T |
+| ✓ **FR-11** | The system shall order the ReferencePoses of a Dance Routine chronologically by their timestamp in the ReferenceVideo. | E | UC2, G3.1 | T |
 | **FR-12** | The system shall display the progress of the extraction to the Learner. | C | UC2 | D |
-| **FR-13** | The system shall allow the Learner to cancel a running extraction; on cancellation no partial ReferencePoseFile shall be stored. | C | UC2 | T |
-| ✓ **FR-14** | If the extraction finds fewer than 2 ReferencePoses, the system shall not save the ReferencePoseFile and shall inform the Learner of the reason. `[A]` | E | UC2 | T |
-| ✓ **FR-15** | The system shall extract ReferencePoses once per ReferenceVideo and persist the resulting ReferencePoseFile locally, so that no re-extraction is required for later practice sessions. | E | UC2, UC3, G2.1 | T |
+| **FR-13** | The system shall allow the Learner to cancel a running extraction; on cancellation no partial Dance Routine shall be stored. | C | UC2 | T |
+| ✓ **FR-14** | If the extraction finds fewer than 2 ReferencePoses, the system shall not save the Dance Routine and shall inform the Learner of the reason. `[A]` | E | UC2 | T |
+| ✓ **FR-15** | The system shall extract ReferencePoses once per ReferenceVideo and persist the resulting Dance Routine locally, so that no re-extraction is required for later practice sessions. | E | UC2, UC3, G2.1 | T |
 
-### 2.3 Select Dance (`UC3`, `G3`)
+### 2.3 Select Dance Routine (`UC3`, `G3`)
 
 | ID | Requirement | Prio | Trace | V |
 | :--- | :--- | :---: | :--- | :---: |
-| ✓ **FR-16** | The system shall display a list of all stored ReferencePoseFiles with their names. | E | UC3 | D |
-| ✓ **FR-17** | The system shall allow the Learner to select exactly one ReferencePoseFile from the list to start practicing. | E | UC3 | D |
-| ✓ **FR-18** | If no ReferencePoseFile is stored, the system shall inform the Learner and offer the import of a ReferenceVideo (UC1). | E | UC3, UC1 | T |
-| ✓ **FR-19** | The system shall allow the Learner to delete a stored ReferencePoseFile together with its ReferenceVideo and ReferencePoses. | C | UC3, G4 | T |
+| ✓ **FR-16** | The system shall display a list of all stored Dance Routines with their names. | E | UC3 | D |
+| ✓ **FR-17** | The system shall allow the Learner to select exactly one Dance Routine from the list to start practicing. | E | UC3 | D |
+| ✓ **FR-18** | If no Dance Routine is stored, the system shall inform the Learner and offer the import of a ReferenceVideo (UC1). | E | UC3, UC1 | T |
+| ✓ **FR-19** | The system shall allow the Learner to delete a stored Dance Routine together with its ReferenceVideo and ReferencePoses. | C | UC3, G4 | T |
 
 ### 2.4 Calibrate Camera Setup (`UC4`, `G2.2`)
 
@@ -83,7 +83,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 | ✓ **FR-25** | The system shall not start a practice session (UC5) until calibration was passed; the Learner may explicitly override this with a warning. | C | UC4, UC5 | T |
 | ✓ **FR-26** | If no camera is available or camera access is denied, the system shall display an error message with instructions on how to resolve it. | E | UC4 | T |
 
-### 2.5 Practice Routine Step-by-Step (`UC5`, `G2.2`, `G2.3`, `G3.1`)
+### 2.5 Practice Dance Routine Step-by-Step (`UC5`, `G2.2`, `G2.3`, `G3.1`)
 
 | ID | Requirement | Prio | Trace | V |
 | :--- | :--- | :---: | :--- | :---: |
@@ -93,12 +93,12 @@ This document lists the functional requirements of **Dance Teacher** according t
 | ✓ **FR-30** | The system shall normalize ReferencePoses in the same way as LearnerPoses so both are comparable. | E | UC5, G2.2, T1 | T |
 | ✓ **FR-31** | The system shall display the live camera view with the Learner's tracked skeleton overlaid. | E | UC5, G2.3 | D |
 | ✓ **FR-32** | The system shall display the Active ReferencePose (target skeleton) and the corresponding ReferenceVideo frame next to the camera view. | E | UC5, G3.1 | D |
-| ✓ **FR-33** | The system shall present the ReferencePoses of the selected ReferencePoseFile one after another in chronological order (Pose-by-Pose progression). | E | UC5, G3.1 | T |
+| ✓ **FR-33** | The system shall present the ReferencePoses of the selected Dance Routine one after another in chronological order (Pose-by-Pose progression). | E | UC5, G3.1 | T |
 | ✓ **FR-34** | The system shall advance to the next ReferencePose only after the LearnerPose matched the Active ReferencePose for at least a defined hold duration. `[A: 0.5 s]` | E | UC5, G3.1 | T |
-| ✓ **FR-35** | The system shall display the current progress in the ReferencePoseFile. | E | UC5 | D |
-| ✓ **FR-36** | After the last ReferencePose was matched, the system shall display a completion message and offer to repeat the practice or return to the ReferencePoseFile selection. | E | UC5, UC3 | D |
+| ✓ **FR-35** | The system shall display the current progress in the Dance Routine. | E | UC5 | D |
+| ✓ **FR-36** | After the last ReferencePose was matched, the system shall display a completion message and offer to repeat the practice or return to the Dance Routine selection. | E | UC5, UC3 | D |
 | ✓ **FR-37** | If the tracking of the Learner is lost (no or low-confidence pose), the system shall indicate this to the Learner and suspend comparison and progression until tracking is restored. | E | UC5, G2.2, QG2 | T |
-| ✓ **FR-38** | The system shall start practice sessions at the first ReferencePose of the selected ReferencePoseFile. | E | UC5 | T |
+| ✓ **FR-38** | The system shall start practice sessions at the first ReferencePose of the selected Dance Routine. | E | UC5 | T |
 
 ### 2.6 Receive Real-Time Pose Feedback (`UC6`, `G2.3`)
 
@@ -127,7 +127,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 | *FR-47* | The system shall allow the Learner to repeat the Active ReferencePose, i.e. reset its match state. | E | UC8 | T |
 | ✓ **FR-48** | The system shall allow the Learner to jump to the previous or next ReferencePose manually. | C | UC8 | T |
 | ✓ **FR-49** | The system shall allow the Learner to restart the practice from the first ReferencePose. | C | UC8 | T |
-| ✓ **FR-50** | The system shall allow the Learner to end a practice session at any time and return to the ReferencePoseFile selection. | E | UC8, UC3 | T |
+| ✓ **FR-50** | The system shall allow the Learner to end a practice session at any time and return to the Dance Routine selection. | E | UC8, UC3 | T |
 | ✓ **FR-51** | While a practice session is paused, the system shall not advance to the next ReferencePose and shall not count time towards the hold duration (FR-34). | E | UC8, UC5 | T |
 
 ### 2.9 Local Operation and Data Handling (`G4`)
@@ -135,7 +135,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 | ID | Requirement | Prio | Trace | V |
 | :--- | :--- | :---: | :--- | :---: |
 | ✓ **FR-52** | The system shall perform pose estimation, pose comparison and rendering on the Learner's laptop without sending camera frames or poses to external servers. | E | G4, QG4 | I |
-| ✓ **FR-53** | The system shall not store the camera feed of the Learner persistently; only the ReferencePoseFiles (ReferenceVideo and ReferencePoses) shall be stored. | E | G4, QG4 | I |
+| ✓ **FR-53** | The system shall not store the camera feed of the Learner persistently; only the Dance Routines (ReferenceVideo and ReferencePoses) shall be stored. | E | G4, QG4 | I |
 | **FR-54** | The system shall use the network only for importing a ReferenceVideo by URL (FR-03), and only when the Learner triggers this import. | C | G4, UC1 | I |
 
 ### 2.10 Extensibility of Learning Modes (`G3.2`)
@@ -155,9 +155,9 @@ This document lists the functional requirements of **Dance Teacher** according t
 | :--- | :--- |
 | UC1 Import Reference Dance Video | FR-01 – FR-08, FR-54 |
 | UC2 Extract Reference Poses | FR-08 – FR-15 |
-| UC3 Select Dance | FR-04, FR-15 – FR-19, FR-36, FR-50 |
+| UC3 Select Dance Routine | FR-04, FR-15 – FR-19, FR-36, FR-50 |
 | UC4 Calibrate Camera Setup | FR-20 – FR-26 |
-| UC5 Practice Routine Step-by-Step | FR-25, FR-27 – FR-39, FR-51 |
+| UC5 Practice Dance Routine Step-by-Step | FR-25, FR-27 – FR-39, FR-51 |
 | UC6 Receive Real-Time Pose Feedback | FR-39 – FR-44 |
 | UC7 Receive Timing Feedback | FR-45 |
 | UC8 Control Practice Playback | FR-46 – FR-51 |
@@ -168,11 +168,11 @@ This document lists the functional requirements of **Dance Teacher** according t
 | :--- | :--- |
 | G1 Enable Self-Guided Dance Practice | all (root goal) |
 | G2 Provide Corrective Movement Feedback | FR-41 and FR-09 – FR-10, FR-28 – FR-31, FR-39 – FR-44 |
-| G2.1 Extract Key Poses | FR-01 – FR-03, FR-06 – FR-10, FR-15 |
+| G2.1 Extract ReferencePoses | FR-01 – FR-03, FR-06 – FR-10, FR-15 |
 | G2.2 Track & Normalize LearnerPose | FR-22, FR-24, FR-27 – FR-30, FR-37, FR-44 |
 | G2.3 Compare Poses & Overlay Skeleton | FR-31, FR-39 – FR-40, FR-43 |
 | G3.1 Pose-by-Pose Progression | FR-11, FR-32 – FR-34, FR-38, FR-42, FR-55 |
-| G3.2 Alternative Learning Strategies | FR-56 |
+| G3.2 Alternative Learning Modes | FR-56 |
 | G4 Operate Locally on One Laptop | FR-07, FR-19, FR-52 – FR-54 |
 | T1 Filter & Normalize Pose Landmarks | FR-29, FR-30 |
 | T2 Ports & Adapters, T3 Strategy Pattern | architectural tasks, covered by non-functional requirements (QG3) and not stated as functional requirements |
@@ -187,7 +187,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 | **OI-02** | **UC4 (calibration) has no explicit goal**; it is closest to `G2.2`. | FR-20 – FR-26 | Add a sub-goal "Validate Camera Setup" under `G2.2` or document the mapping to `G2.2`. |
 | **OI-03** | **"Real-time" is questioned** in the use case notes. Goal model quality goal `QG1` (Fast Feedback) has no measurable value yet. | FR-39, FR-43 | Define measurable latency/FPS in `non-functional.md` (Task 8) and keep FR-43 consistent with it. |
 | **OI-04** | **Skipping vs. matching:** `G3.1` says the system advances *only after* a pose is matched, while `UC8` allows skipping. | FR-34, FR-48 | Clarify that the manual skip is an explicit Learner decision and the only exception. Reflected in FR-48 as `C`; to be validated. |
-| **OI-05** | **Terminology:** the use case diagram uses "User", while goal model and domain model use "Learner". | all | Use "Learner" everywhere; rename the actor in the diagram. |
+| **OI-05** | **Terminology:** the use case diagram uses "User", while goal model and domain model use "Learner". | all | **Decided (E1a):** "Learner" is used everywhere. The actor in the diagram is renamed when the diagram is updated. |
 | **OI-06** | **Assumed values `[A]`** (formats, threshold 80 %, hold duration 0.5 s, minimum 2 poses, visibility threshold) are not yet validated. | FR-02, FR-14, FR-22, FR-34, FR-42 | Validate with a prototype and with real dancers in Task 9. |
 | **OI-07** | **Key pose detection criterion** is not defined (e.g. pause in motion vs. change in joint angles). This is a business rule that is missing in the domain model. | FR-10 | Define the criterion with the domain model owner (Task 4) so FR-10 becomes fully verifiable. |
 

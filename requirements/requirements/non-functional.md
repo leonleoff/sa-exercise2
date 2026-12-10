@@ -24,8 +24,8 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 
 | Context | Description |
 | :---- | :---- |
-| **OC-1** | Default use. One laptop (CPU only, reference model to be fixed), built-in webcam 720p at 30 fps, fixed camera, one Learner with full body visible at about 2 m, normal indoor lighting, Routine of at most 3 min. |
-| **OC-2** | Reproducible test. Recorded videos of at least 3 persons performing at least 3 Routines each, with annotated key poses, replayed instead of the live camera. Optional noise injection (jitter, dropped landmarks). |
+| **OC-1** | Default use. One laptop (CPU only, reference model to be fixed), built-in webcam 720p at 30 fps, fixed camera, one Learner with full body visible at about 2 m, normal indoor lighting, Dance Routine of at most 3 min. |
+| **OC-2** | Reproducible test. Recorded videos of at least 3 persons performing at least 3 Dance Routines each, with annotated key poses, replayed instead of the live camera. Optional noise injection (jitter, dropped landmarks). |
 
 
 ---
@@ -41,7 +41,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NFR-03** | After the hold duration (FR-34) has elapsed, the next ReferencePose shall be displayed within 300 ms for 95 % of cases. The hold duration itself is not counted. | OC-1, OC-2 | **T:** Replay annotated recordings; measure the delay between the end of the hold and the display of the next pose. | E | FR-32 – FR-34, QG1 |
 | **NFR-04** | The practice loop shall process at least 25 frames per second in 95 % of one-second windows (target: camera rate). *The value depends on the pose model variant (lite / full / heavy) and the reference laptop and is confirmed in the spike.* | OC-1, 10 min run | **T:** Log processed fps per second; evaluate the share of windows at or above 25 fps. | E | FR-27, FR-28, FR-43, QG1, OI-03 |
 | **NFR-05** | The practice loop shall never process fewer than 15 frames per second in any one-second window (at 15 fps the 0.5 s hold of FR-34 still contains about 7 frames). If processing falls behind, old frames shall be dropped and the frame queue shall not grow. | OC-1, 10 min run | **T:** Log minimum fps per window and queue length. | E | FR-27, FR-28, FR-34, FR-43, QG1, OI-03 |
-| **NFR-06** | The processed frame rate in the last minute of a 10 min session shall be at least 90 % of the rate in the first minute (no thermal slow-down). 10 min corresponds to about 3 repetitions of a 3 min Routine. | OC-1, 10 min run | **T:** Compare mean fps of minute 1 and minute 10. | C | FR-27, FR-43, QG1 |
+| **NFR-06** | The processed frame rate in the last minute of a 10 min session shall be at least 90 % of the rate in the first minute (no thermal slow-down). 10 min corresponds to about 3 repetitions of a 3 min Dance Routine. | OC-1, 10 min run | **T:** Compare mean fps of minute 1 and minute 10. | C | FR-27, FR-43, QG1 |
 | **NFR-07** | The extraction of ReferencePoses shall take at most 2 times the video duration (at most 120 s for a 60 s video, 1080p, 30 fps). | OC-1, once per video | **T:** Timed runs with 3 reference videos. | C | FR-08 – FR-10, FR-15 |
 | **NFR-08** | During extraction the progress display shall update at least once per second. | OC-1 | **T:** Log update timestamps during 3 extractions. | C | FR-12 |
 | **NFR-09** | A cancellation of the extraction shall take effect within 2 s. | OC-1 | **T:** 10 cancellations at random points; measure the delay. | C | FR-13 |
@@ -49,13 +49,13 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NFR-11** | The camera calibration result (visibility check) shall be shown within 1 s after a frame is available. | OC-1 | **T:** Timestamps from the first frame to the displayed result, 10 runs. | C | FR-22 |
 | **NFR-12** | The application shall be ready (pose model loaded) within 15 s after start. | OC-1 | **T:** Stopwatch, 5 cold starts. | C | FR-24 |
 | **NFR-13** | During practice the application shall use at most 4 GB RAM and at most 80 % average CPU load. | OC-1 | **T:** Resource monitor during a 10 min session. | C | FR-27 – FR-31 |
-| **NFR-14** | A library of 50 Routines shall be listed within 1 s. | OC-1 | **T:** Stopwatch with 50 stored Routines. | C | FR-16 |
+| **NFR-14** | A library of 50 Dance Routines shall be listed within 1 s. | OC-1 | **T:** Stopwatch with 50 stored Dance Routines. | C | FR-16 |
 
 ### 2.2 Functional suitability: correctness of results (`QG2`)
 
 | ID | Requirement | Context | Verification | Prio | Trace |
 | :---- | :---- | :---- | :---- | :---: | :---- |
-| **NFR-15** | Key poses detected by the system shall agree with human-annotated key poses (timestamp tolerance 0.3 s) with an F1 score of at least 0.8. *Blocked by `OI-07`: the detection criterion must be defined first.* | OC-2, reference videos with one dancer | **T:** Compare detected and annotated key poses on 5 reference videos. | E | FR-10, FR-11, OI-07 |
+| **NFR-15** | ReferencePoses detected by the system shall agree with human-annotated key poses (timestamp tolerance 0.3 s) with an F1 score of at least 0.8. *Blocked by `OI-07`: the detection criterion must be defined first.* | OC-2, reference videos with one dancer | **T:** Compare detected and annotated key poses on 5 reference videos. | E | FR-10, FR-11, OI-07 |
 | **NFR-16** | At the default match threshold (FR-42), correctly performed ReferencePoses shall be recognised as matched in at least 90 % of cases, and wrong poses (one joint deviating by at least 20°) shall be wrongly accepted in at most 5 % of cases. | OC-2 | **T:** Replay annotated recordings; compute recall and false-accept rate. | E | FR-34, FR-39, FR-42, QG2 |
 | **NFR-17** | The similarity score shall change by at most 5 percentage points when the Learner stands 0.5 m closer or farther or has a body height between 150 and 200 cm (normalisation). | OC-2 with variant recordings | **T:** Compare scores for variant recordings of the same pose. | E | FR-29, FR-30, QG2 |
 | **NFR-18** | The body part shown as deviating (color, textual hint) shall be the actually deviating joint in at least 85 % of cases for deviations of at least 20°. | OC-2, real and synthetic deviations | **T:** Compare the reported body part with the annotated one. | C | FR-40, FR-41 |
@@ -72,18 +72,18 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NFR-24** | The comparison shall resume within 1 s after the Learner is fully visible again. | OC-1, OC-2 | **T:** Re-entry recordings; measure the recovery time. | E | FR-37, QG2 |
 | **NFR-25** | A 30 min practice session shall run without crash and with memory growth of at most 10 %. | OC-1 | **T:** Soak test with a looped replay. | E | FR-27 |
 | **NFR-26** | If the camera is disconnected during practice, this shall be reported within 2 s, the session shall pause, and the progress shall be kept. | OC-1 | **T:** Unplug the webcam during a session. | E | FR-26, FR-46 |
-| **NFR-27** | A Routine shall be stored atomically: after a cancellation (FR-13), a failed extraction (FR-14), an application crash or a forced shutdown during extraction, 0 partial Routines shall exist. | OC-1 | **T:** Kill the process at 5 random points during extraction; inspect the Routine list. | E | FR-07, FR-13 – FR-15 |
-| **NFR-28** | After a restart, 100 % of previously saved Routines shall load. | OC-1 | **T:** Compare the Routine list before and after restart (10 Routines). | E | FR-15, FR-19 |
+| **NFR-27** | A Dance Routine shall be stored atomically: after a cancellation (FR-13), a failed extraction (FR-14), an application crash or a forced shutdown during extraction, 0 partial Dance Routines shall exist. | OC-1 | **T:** Kill the process at 5 random points during extraction; inspect the Dance Routine list. | E | FR-07, FR-13 – FR-15 |
+| **NFR-28** | After a restart, 100 % of previously saved Dance Routines shall load. | OC-1 | **T:** Compare the Dance Routine list before and after restart (10 Dance Routines). | E | FR-15, FR-19 |
 | **NFR-29** | Invalid imports (corrupt file, zero-byte file, audio only, wrong extension, unreadable URL, no or several persons) shall be rejected or warned in 100 % of test cases within 5 s, with a message naming the cause. The application shall not crash. | OC-1, OC-2 | **T:** Negative tests with a prepared set of at least 10 invalid files. | E | FR-05, FR-06, FR-14 |
 
 ### 2.4 Usability (`QG1`)
 
 | ID | Requirement | Context | Verification | Prio | Trace |
 | :---- | :---- | :---- | :---- | :---: | :---- |
-| **NFR-30** | At least 80 % of at least 5 new users shall complete import, calibration and the start of the first practice within 5 min of active time (waiting for extraction excluded) without help. | OC-1, first use | **T:** Moderated usability test with task timing. | E | FR-01, FR-16 – FR-18, FR-20 – FR-23 |
-| **NFR-31** | At least 80 % of test users shall correctly name the body part to correct from the displayed feedback. | OC-1 | **T:** Usability test with questions per feedback screen. | E | FR-40, FR-41 |
+| **NFR-30** | At least 80 % of at least 5 first-time Learners shall complete import, calibration and the start of the first practice within 5 min of active time (waiting for extraction excluded) without help. | OC-1, first use | **T:** Moderated usability test with task timing. | E | FR-01, FR-16 – FR-18, FR-20 – FR-23 |
+| **NFR-31** | At least 80 % of test participants shall correctly name the body part to correct from the displayed feedback. | OC-1 | **T:** Usability test with questions per feedback screen. | E | FR-40, FR-41 |
 | **NFR-32** | If the full body is not visible, a hint shall appear within 1 s. | OC-1 | **T:** Step out of the frame and measure the delay (10 runs). | E | FR-23, FR-44 |
-| **NFR-33** | The System Usability Scale (SUS) score shall be at least 70. | OC-1, at least 5 users | **T:** SUS questionnaire after the usability test. | C | FR-23, FR-40, FR-41 |
+| **NFR-33** | The System Usability Scale (SUS) score shall be at least 70. | OC-1, at least 5 test participants | **T:** SUS questionnaire after the usability test. | C | FR-23, FR-40, FR-41 |
 | **NFR-34** | Deviation levels (matching / small / large) shall be distinguishable without color alone (for example line style or label) and under simulated deuteranopia, protanopia and tritanopia. | OC-1 | **I:** Review with a color-blindness simulator. | C | FR-35, FR-40, FR-41 |
 | **NFR-35** | Progress, hints and completion message shall be readable from 2 m (character height at least 1.5 % of the screen height). | OC-1 | **D:** Read the screen from 2 m. | C | FR-35, FR-36, FR-41 |
 | **NFR-36** | All control actions during practice (pause, resume, repeat, previous/next, end) shall be operable without the mouse, by keyboard shortcut or presenter remote key. | OC-1, Learner at 2 m | **D:** Perform all actions using a presenter remote. | C | FR-46 – FR-51, UC8 |
@@ -95,7 +95,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NFR-37** | Camera frames, poses and videos shall not be sent over the network: 0 outbound connections carrying such data. The network shall only be used when the Learner triggers a URL import. | OC-1, 10 min session, network monitored | **I:** Network monitor during a session. | E | FR-52, FR-54, QG4 |
 | **NFR-38** | The pose model shall be bundled: all functions except the URL import (FR-03) shall work with the network disabled. | OC-1, network disabled | **T:** Run all essential FRs offline. | E | FR-24, FR-52, FR-54, QG4 |
 | **NFR-39** | No camera frame shall be stored persistently: after a 10 min session the file system shall contain 0 new image or video files. | OC-1 | **I:** File system diff after a session. | E | FR-53, QG4 |
-| **NFR-40** | Deleting a Routine shall remove 100 % of its files (ReferenceVideo, ReferencePoses). | OC-1 | **I:** File system diff before and after deleting a Routine. | E | FR-19, QG4 |
+| **NFR-40** | Deleting a Dance Routine shall remove 100 % of its files (ReferenceVideo, ReferencePoses). | OC-1 | **I:** File system diff before and after deleting a Dance Routine. | E | FR-19, QG4 |
 
 ### 2.6 Maintainability and extensibility (`QG3`)
 
@@ -104,7 +104,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NFR-41** | A new learning mode shall be addable without changes to existing practice components except one registration entry. A second (dummy) mode shall be implemented in at most 1 person-day. | OC-3 | **T:** Implement a dummy mode; check the diff; record the effort. | E | FR-55, FR-56, QG3, T3 |
 | **NFR-42** | The pose-estimation library and the camera shall be accessed only through own interfaces. The core (filtering, normalisation, comparison, strategies) shall contain 0 imports of the library or the camera API. | OC-3 | **I:** Static dependency check in the build. | E | FR-20, FR-27, FR-28, QG3, T2 |
 | **NFR-43** | A replay adapter (video file) shall replace the camera with 0 changes to the core. | OC-3 | **D:** Run the practice loop with the replay adapter. | E | FR-20, FR-27, QG3, T2 |
-| **NFR-44** | The reference pipeline and the practice loop shall share only the versioned ReferencePose file (and the pose-estimation component). Each shall run and be tested alone with a fixture file. | OC-3 | **I:** Dependency check; **T:** Run each pipeline alone. | E | FR-08 – FR-15, FR-28, QG3 |
+| **NFR-44** | The reference pipeline and the practice loop shall share only the stored, versioned Dance Routine data (and the pose-estimation component). Each shall run and be tested alone with a fixture file. | OC-3 | **I:** Dependency check; **T:** Run each pipeline alone. | E | FR-08 – FR-15, FR-28, QG3 |
 | **NFR-45** | Core logic shall be testable without camera and GUI, with at least 70 % line coverage. | OC-3 | **T:** Coverage report in CI. | C | FR-29, FR-30, FR-39, FR-42 |
 | **NFR-46** | The practice loop shall produce identical output (0 differences) in two replays of the same recording. | OC-2 | **T:** Compare the outputs of two replays. | C | FR-27 – FR-31, FR-39 |
 | **NFR-47** | All assumed values (match threshold, visibility threshold, hold duration, minimum number of poses, accepted formats) shall be changeable in one configuration file without rebuilding; 0 such values shall be hard-coded. | OC-3 | **I:** Code review; **T:** Change each value and verify the effect at the next session. | C | FR-02, FR-14, FR-22, FR-34, FR-42, OI-06 |
@@ -164,7 +164,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | ID | Gap | Affected | Proposal |
 | :---- | :---- | :---- | :---- |
 | **NG-01** | No FR for a camera disconnect **during** practice; FR-26 only covers calibration. | NFR-26 | Add an FR (indicate, pause, allow reconnect). |
-| **NG-02** | FR-40 uses colors only; color-blind users cannot distinguish the deviation levels. | NFR-34 | Extend FR-40 with a second cue (line style or label). |
+| **NG-02** | FR-40 uses colors only; color-blind Learners cannot distinguish the deviation levels. | NFR-34 | Extend FR-40 with a second cue (line style or label). |
 | **NG-03** | No maximum video length or file size for imports. | NFR-07, NFR-51 | Fix limits (assumed 5 min, 1080p) in the FR. |
 | **NG-04** | `OI-07` (key pose criterion) makes NFR-15 unverifiable. | NFR-15 | Define the criterion first (Task 4). |
 | **NG-05** | `OI-03` asked for measurable latency and fps. | FR-43 | NFR-01 – NFR-06 provide them; FR-43 should reference them. |

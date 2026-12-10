@@ -3,8 +3,8 @@
 - **Use Case ID:** `UC1`
 - **Primary Actor:** Learner
 - **Secondary Actor:** External Video Platform (if importing via URL)
-- **Goal:** Add a new reference dance video and prepare pose sequences for practice.
-- **Trigger:** Learner clicks on adding a new dance routine.
+- **Goal:** Add a new reference dance video and create a Dance Routine from it for practice.
+- **Trigger:** Learner clicks on adding a new Dance Routine.
 
 ## Preconditions
 
@@ -16,9 +16,9 @@
 
 1. Learner opens the import view and chooses either local or remote import.
 2. System loads the video into the application.
-3. System invokes `UC2` (Extract Reference Poses), which detects the skeleton and extracts key poses in chronological order.
-4. System stores the reference video with its chronologically ordered pose sequence.
-5. System confirms the successful import and displays the routine in the library.
+3. System invokes `UC2` (Extract Reference Poses), which detects the skeleton and extracts the ReferencePoses in chronological order.
+4. System stores the new Dance Routine (the reference video with its chronologically ordered ReferencePoses).
+5. System confirms the successful import and displays the Dance Routine in the library.
 
 ## Alternative Flows
 
@@ -32,5 +32,5 @@
 
 ## Postconditions
 
-- **Best case:** The reference video and its extracted chronological pose sequence are stored and available for selection.
-- **Worst case:** No routine is added to the library; system state remains unchanged.
+- **Best case:** The Dance Routine (reference video and its chronologically ordered ReferencePoses) is stored and available for selection.
+- **Worst case:** No Dance Routine is added to the library; system state remains unchanged.

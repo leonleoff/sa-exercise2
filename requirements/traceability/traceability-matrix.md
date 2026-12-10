@@ -9,11 +9,11 @@
 | Goal / Quality Goal | Use Case(s) | Functional Requirements (`FR-*`) | Non-Functional Requirements (`NFR-*`) | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **G1** Enable Self-Guided Dance Practice | `UC1`–`UC8` | All | All | Root goal |
-| **G2.1** Extract Key Poses from ReferenceVideo | `UC1`, `UC2` | *TODO* | *TODO* | |
+| **G2.1** Extract ReferencePoses from ReferenceVideo | `UC1`, `UC2` | *TODO* | *TODO* | |
 | **G2.2** Track & Normalize LearnerPose | `UC4`, `UC5` | *TODO* | *TODO* | |
 | **G2.3** Compare Poses & Overlay Skeleton | `UC5`, `UC6` | *TODO* | *TODO* | |
 | **G3.1** Pose-by-Pose Progression | `UC3`, `UC5`, `UC8` | *TODO* | *TODO* | |
-| **G3.2** Alternative Learning Strategies | — | *TODO* | *TODO* | |
+| **G3.2** Alternative Learning Modes | — | *TODO* | *TODO* | |
 | **G4** Operate Locally on One Laptop | `UC1`, `UC3`, `UC5` | *TODO* | *TODO* | |
 | **QG1** Fast Feedback | `UC5`, `UC6` | *TODO* | *TODO* | |
 | **QG2** Robustness Against Tracking Noise | `UC2`, `UC4`, `UC5`, `UC6` | *TODO* | *TODO* | |
@@ -36,7 +36,19 @@ Any changes made after going through the tasks to resolve inconsistencies are re
 - **Task 8 (Non-Functional Requirements):**
   - Deleted `OC-3`: *"Development and build. Source code, CI and a second team member's laptop."*
 - **Task 9 (Verification & Validation):** *TODO*
-- **Task 10 (Artifact Synchronization):** *TODO*
+- **Task 10 (Artifact Synchronization):** Terminology synchronized across all artifacts, see decision log below (E1).
+
+### Decision Log
+
+Decisions taken to resolve inconsistencies between the artifacts. Diagrams are updated to these decisions in a separate revision (see TODO notes in the `models/` files).
+
+| ID | Decision | Reason | Affected artifacts |
+| :--- | :--- | :--- | :--- |
+| **E1a** | The person practising is called **Learner** everywhere. | The use case diagram used "User", all other artifacts "Learner" (`OI-05`). | Use case diagram, `functional.md`, sources, V&V report, NFR usability tests |
+| **E1b** | The unit the Learner imports, selects and practises is called **Dance Routine** (class `DanceRoutine`): the ordered sequence of at least 2 ReferencePoses generated from one ReferenceVideo. Replaces "Routine", "ReferencePoseFile", "Dance" and "dance routine". | Four different names for the same concept; "File" describes storage, not a domain concept. | `functional.md`, `non-functional.md`, domain model, goal model, use case model and specifications, README |
+| **E1c** | Only the term **ReferencePose** is used: the characteristic poses (key poses) the system extracts from the ReferenceVideo and the Learner has to reproduce. The class `KeyPose` is removed. | The domain model distinguished ReferencePose and KeyPose, while the FRs used ReferencePose for key poses; only key poses are stored (`FR-10`). | Domain model, goal model, use case model, `functional.md`, `non-functional.md` |
+| **E1d** | The way the Learner is guided through a Dance Routine is called **learning mode** (first release: Pose-by-Pose). `G3.2` is renamed to "Alternative Learning Modes". | "teaching method", "learning mode" and "learning strategy" were used for the same concept. | Domain model, goal model, `functional.md`, traceability matrix |
+| **E1e** | Stakeholder `SH-04` is renamed to **Dance Instructor**, `SH-05` to **Course Supervisor**. | `SH-04` had the same name as the product ("Dance Teacher"); "Supervisor" alone was ambiguous. | Stakeholder table and matrix, V&V report |
 
 ### Team Synchronization Reminder (from `Unbenanntes Dokument.docx`)
 - **TO DO:** Use the same terminology throughout EVERY task. In some tasks, descriptions may be extended for the sake of comprehensibility, but the meaning of terms should NOT diverge.

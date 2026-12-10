@@ -6,13 +6,13 @@
 
 ## Project Overview
 
-**Dance Teacher** is a local desktop practice assistant for solo dance learners. Using a fixed webcam with the learner's full body visible, the application overlays a tracked skeleton on the learner's camera image, compares joint relationships against key poses extracted from a user-imported reference dance video, and provides real-time corrective feedback with step-by-step (pose-by-pose) progression.
+**Dance Teacher** is a local desktop practice assistant for solo dance learners. Using a fixed webcam with the learner's full body visible, the application overlays a tracked skeleton on the learner's camera image, compares joint relationships against ReferencePoses extracted from a reference dance video imported by the learner, and provides real-time corrective feedback with step-by-step (pose-by-pose) progression.
 
 For the original project proposal, see [`../exercise-1-piba.pdf`](../exercise-1-piba.pdf).
 
 ### Scope Boundaries
 
-- **In Scope:** Solo practice of short dance routines with a fixed camera and full body visible; local execution on a single laptop; key-pose extraction from user-imported reference videos; real-time skeleton overlay, pose comparison, and corrective feedback; pose-by-pose progression.
+- **In Scope:** Solo practice of short dance routines with a fixed camera and full body visible; local execution on a single laptop; ReferencePose extraction from reference videos imported by the learner; real-time skeleton overlay, pose comparison, and corrective feedback; pose-by-pose progression.
 - **Out of Scope:** Machine-learning model training, partner dancing, multiple cameras, and detailed grading of dance technique.
 
 ## Folder Structure & Navigation
@@ -33,7 +33,7 @@ This folder follows the deliverable structure specified in Exercise Sheet 2 (Tas
 | `models/use-case-diagram.md` | Use case overview (`UC1`–`UC8`) and links to diagram and detailed specifications. | In Progress |
 | `models/use-case-diagram.pdf` / `.png` | UML use case diagram (exported PDF and PNG; **TODO:** add editable diagram source file if available). | Draft |
 | `use-cases/use-case-specification-1.md` | Detailed textual specification for `UC1: Import Reference Dance Video`. | Draft |
-| `use-cases/use-case-specification-2.md` | Detailed textual specification for `UC5: Practice Routine Step-by-Step`. | Draft |
+| `use-cases/use-case-specification-2.md` | Detailed textual specification for `UC5: Practice Dance Routine Step-by-Step`. | Draft |
 | `use-cases/use-case-specification-3.md` | Detailed textual specification for the 3rd main use case (`UC6: Receive Real-Time Pose Feedback`). | **TODO** |
 | `requirements/functional.md` | Numbered functional requirements (`FR-01`–`FR-56`) following IEEE Std. 830-1998. | In Progress (review & open issues `OI-01`–`OI-07`) |
 | `requirements/non-functional.md` | Numbered non-functional requirements (`NFR-01`–`NFR-29`) mapped to ISO/IEC 25010. | In Progress (review comments & gaps `NG-01`–`NG-05`) |
