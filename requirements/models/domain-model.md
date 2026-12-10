@@ -12,8 +12,9 @@ This document defines the conceptual domain model and glossary for **Dance Teach
 | Concept | Definition |
 | :--- | :--- |
 | **Learner** | Person practising a Dance Routine alone in front of a fixed camera. |
-| **Dance Routine** (`DanceRoutine`) | Short dance choreography the Learner wants to learn. The system generates it from one ReferenceVideo as an ordered sequence of at least 2 ReferencePoses; it has a name. |
+| **Dance Routine** (`DanceRoutine`) | Short dance choreography the Learner wants to learn, with a name. It is based on one ReferenceVideo and has exactly one ReferencePoseSequence. |
 | **ReferenceVideo** | Video of a single dancer uploaded by the Learner as the source of a Dance Routine. |
+| **ReferencePoseSequence** | Ordered sequence of at least 2 ReferencePoses that the system extracts once from the ReferenceVideo of a Dance Routine and stores. The only link between the reference pipeline and the practice loop. |
 | **Pose** | Body posture at one point in time, described by a set of keypoints. |
 | **Keypoint** | Position of one body joint (for example knee, elbow) with a confidence value from pose estimation. |
 | **ReferencePose** | Characteristic pose (key pose) of the reference dancer that the system extracts from the ReferenceVideo, with timestamp, order index and tolerance. The Learner must reproduce it. Only these poses are stored. |
@@ -28,7 +29,7 @@ This document defines the conceptual domain model and glossary for **Dance Teach
 
 ## 3. Open Issues / Revision Notes
 
-- *TODO:* Update the diagram (`domain-model.drawio`, re-export PDF) to the terminology decisions E1b–E1d: `Routine` → `DanceRoutine`, remove `ReferencePoseFile` and `KeyPose` (compare against `ReferencePose`), see [`../traceability/traceability-matrix.md`](../traceability/traceability-matrix.md).
+- *TODO:* Update the diagram (`domain-model.drawio`, re-export PDF) to the terminology decisions E1b–E1d: `Routine` → `DanceRoutine`, `ReferencePoseFile` → `ReferencePoseSequence` (a `DanceRoutine` has exactly one `ReferencePoseSequence`, which contains 2..* `ReferencePose`s), remove `KeyPose` (compare against `ReferencePose`), see [`../traceability/traceability-matrix.md`](../traceability/traceability-matrix.md).
 - *TODO:* Remove the value `timing` from `DeviationKind` in the diagram (decision E3).
 - *TODO:* Add definitions for `Camera` and `CameraFrame` to the glossary above.
 - *TODO:* Check alignment between diagram attributes and glossary definitions (e.g. `Keypoint` confidence value, `ReferencePose` index/tolerance, `FeedbackKind` tracking hint, ReferencePose detection criterion — see `OI-07` in [`../requirements/functional.md`](../requirements/functional.md)).

@@ -95,7 +95,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NFR-37** | Camera frames, poses and videos shall not be sent over the network: 0 outbound connections carrying such data. | OC-1, 10 min session, network monitored | **I:** Network monitor during a session. | E | FR-52, QG4 |
 | **NFR-38** | The pose model shall be bundled: all functions shall work with the network disabled. | OC-1, network disabled | **T:** Run all essential FRs offline. | E | FR-24, FR-52, QG4 |
 | **NFR-39** | No camera frame shall be stored persistently: after a 10 min session the file system shall contain 0 new image or video files. | OC-1 | **I:** File system diff after a session. | E | FR-53, QG4 |
-| **NFR-40** | Deleting a Dance Routine shall remove 100 % of its files (ReferenceVideo, ReferencePoses). | OC-1 | **I:** File system diff before and after deleting a Dance Routine. | E | FR-19, QG4 |
+| **NFR-40** | Deleting a Dance Routine shall remove 100 % of its files (ReferenceVideo, ReferencePoseSequence). | OC-1 | **I:** File system diff before and after deleting a Dance Routine. | E | FR-19, QG4 |
 
 ### 2.6 Maintainability and extensibility (`QG3`)
 
@@ -104,7 +104,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NFR-41** | A new learning mode shall be addable without changes to existing practice components except one registration entry. A second (dummy) mode shall be implemented in at most 1 person-day. | OC-3 | **T:** Implement a dummy mode; check the diff; record the effort. | E | FR-55, FR-56, QG3, T3 |
 | **NFR-42** | The pose-estimation library and the camera shall be accessed only through own interfaces. The core (filtering, normalisation, comparison, strategies) shall contain 0 imports of the library or the camera API. | OC-3 | **I:** Static dependency check in the build. | E | FR-20, FR-27, FR-28, QG3, T2 |
 | **NFR-43** | A replay adapter (video file) shall replace the camera with 0 changes to the core. | OC-3 | **D:** Run the practice loop with the replay adapter. | E | FR-20, FR-27, QG3, T2 |
-| **NFR-44** | The reference pipeline and the practice loop shall share only the stored, versioned Dance Routine data (and the pose-estimation component). Each shall run and be tested alone with a fixture file. | OC-3 | **I:** Dependency check; **T:** Run each pipeline alone. | E | FR-08 – FR-15, FR-28, QG3 |
+| **NFR-44** | The reference pipeline and the practice loop shall share only the stored, versioned ReferencePoseSequence (and the pose-estimation component). Each shall run and be tested alone with a fixture file. | OC-3 | **I:** Dependency check; **T:** Run each pipeline alone. | E | FR-08 – FR-15, FR-28, QG3 |
 | **NFR-45** | Core logic shall be testable without camera and GUI, with at least 70 % line coverage. | OC-3 | **T:** Coverage report in CI. | C | FR-29, FR-30, FR-39, FR-42 |
 | **NFR-46** | The practice loop shall produce identical output (0 differences) in two replays of the same recording. | OC-2 | **T:** Compare the outputs of two replays. | C | FR-27 – FR-31, FR-39 |
 | **NFR-47** | All assumed values (match threshold, visibility threshold, hold duration, minimum number of poses, accepted formats) shall be changeable in one configuration file without rebuilding; 0 such values shall be hard-coded. | OC-3 | **I:** Code review; **T:** Change each value and verify the effect at the next session. | C | FR-02, FR-14, FR-22, FR-34, FR-42, OI-06 |

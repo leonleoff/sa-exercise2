@@ -16,7 +16,7 @@
 1. Learner opens the import view and selects a local video file.
 2. System loads the video into the application.
 3. System invokes `UC2` (Extract Reference Poses), which detects the skeleton and extracts the ReferencePoses in chronological order.
-4. System stores the new Dance Routine (the reference video with its chronologically ordered ReferencePoses).
+4. System stores the new Dance Routine (its name, the reference video and the ReferencePoseSequence).
 5. System confirms the successful import and displays the Dance Routine in the library.
 
 ## Alternative Flows
@@ -31,5 +31,5 @@
 
 ## Postconditions
 
-- **Best case:** The Dance Routine (reference video and its chronologically ordered ReferencePoses) is stored and available for selection.
+- **Best case:** The Dance Routine (name, reference video and ReferencePoseSequence) is stored and available for selection.
 - **Worst case:** No Dance Routine is added to the library; system state remains unchanged.
