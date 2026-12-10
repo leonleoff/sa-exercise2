@@ -50,4 +50,4 @@ All links checked on 2026-11-27.
 ## Notes
 
 - RS-06 to RS-08 reflect our own reading of the law, not legal advice. They are listed as assumption `A3` in the V&V report.
-- This table was drafted with AI assistance. All links and the statements taken from them were checked by the team on 2026-11-27 (see the AI usage statement).
+- Candidate sources were collected with AI assistance (brainstorming). The team selected the sources and checked all links and the statements taken from them on 2026-11-27 (see the AI usage statement).
