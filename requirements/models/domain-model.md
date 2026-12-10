@@ -29,8 +29,7 @@ This document defines the conceptual domain model and glossary for **Dance Teach
 
 ## 3. Open Issues / Revision Notes
 
-- *TODO:* Update the diagram (`domain-model.drawio`, re-export PDF) to the terminology decisions E1b–E1d: `Routine` → `DanceRoutine`, `ReferencePoseFile` → `ReferencePoseSequence` (a `DanceRoutine` has exactly one `ReferencePoseSequence`, which contains 2..* `ReferencePose`s), remove `KeyPose` (compare against `ReferencePose`), see [`../traceability/traceability-matrix.md`](../traceability/traceability-matrix.md).
-- *TODO:* Remove the value `timing` from `DeviationKind` in the diagram (decision E3).
+- **Done:** Diagram updated to the terminology decisions E1b–E1d and E3 (see [`../traceability/traceability-matrix.md`](../traceability/traceability-matrix.md)): `Routine` → `DanceRoutine` (with `name`); `ReferencePoseFile` → `ReferencePoseSequence` (a `DanceRoutine` has exactly one `ReferencePoseSequence`, which contains 2..* `ReferencePose`s); `KeyPose` removed, `Comparison` compares a `LearnerPose` against a `ReferencePose`; `ReferencePose` has `timestamp`, `index` and `tolerance`; `timing` removed from `DeviationKind`.
 - *TODO:* Add definitions for `Camera` and `CameraFrame` to the glossary above.
-- *TODO:* Check alignment between diagram attributes and glossary definitions (e.g. `Keypoint` confidence value, `ReferencePose` index/tolerance, `FeedbackKind` tracking hint, ReferencePose detection criterion — see `OI-07` in [`../requirements/functional.md`](../requirements/functional.md)).
+- *TODO:* Check alignment between diagram attributes and glossary definitions (e.g. `Keypoint` confidence value, `FeedbackKind` tracking hint, learning mode of `PracticeSession`, ReferencePose detection criterion — see `OI-07` in [`../requirements/functional.md`](../requirements/functional.md)).
 - *TODO:* Document key domain constraints and business rules (required by Exercise Sheet 2, Task 4).
