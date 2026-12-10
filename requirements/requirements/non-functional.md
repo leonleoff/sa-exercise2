@@ -34,13 +34,15 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 
 ### 2.1 Performance efficiency (`QG1`)
 
+> **Note (decision E4):** Real-time feedback is kept. The processing speed of the pose model on the reference laptop is not known yet, so `NFR-01` – `NFR-05` define real-time from the Learner's view (usability test) and by observable behaviour (no frame backlog, no missed poses) instead of estimated millisecond or fps values. Technical targets can be added after the prototype.
+
 | ID | Requirement | Context | Verification | Prio | Trace |
 | :---- | :---- | :---- | :---- | :---: | :---- |
-| **NFR-01** | The time from camera frame capture to the display of the skeleton overlay including similarity and deviation colors shall be at most 100 ms for 95 % of frames and at most 200 ms for 99 % of frames. | OC-1, practice session | **T:** Timestamps at capture and display in a 10 min live run; evaluate percentiles. | E | FR-27 – FR-31, FR-39, FR-40, FR-43, QG1, OI-03 |
-| **NFR-02** | Feedback computed from a frame older than 500 ms shall never be displayed (0 cases). | OC-1 | **T:** Log the age of every displayed feedback in a 10 min run. | E | FR-43, QG1 |
-| **NFR-03** | After the hold duration (FR-34) has elapsed, the next ReferencePose shall be displayed within 300 ms for 95 % of cases. The hold duration itself is not counted. | OC-1, OC-2 | **T:** Replay annotated recordings; measure the delay between the end of the hold and the display of the next pose. | E | FR-32 – FR-34, QG1 |
-| **NFR-04** | The practice loop shall process at least 25 frames per second in 95 % of one-second windows (target: camera rate). *The value depends on the pose model variant (lite / full / heavy) and the reference laptop and is confirmed in the spike.* | OC-1, 10 min run | **T:** Log processed fps per second; evaluate the share of windows at or above 25 fps. | E | FR-27, FR-28, FR-43, QG1, OI-03 |
-| **NFR-05** | The practice loop shall never process fewer than 15 frames per second in any one-second window (at 15 fps the 0.5 s hold of FR-34 still contains about 7 frames). If processing falls behind, old frames shall be dropped and the frame queue shall not grow. | OC-1, 10 min run | **T:** Log minimum fps per window and queue length. | E | FR-27, FR-28, FR-34, FR-43, QG1, OI-03 |
+| **NFR-01** | The skeleton overlay including similarity and deviation colors shall follow the Learner's movement without noticeable delay: at least 80 % of at least 5 test participants shall rate the delay as not noticeable. | OC-1, 10 min practice session | **T:** Usability test with a rating question after the session. | E | FR-27 – FR-31, FR-39, FR-40, FR-43, QG1, OI-03 |
+| **NFR-02** | Displayed feedback shall always be computed from the most recent camera frame: if processing falls behind, older frames shall be dropped and the frame queue shall not grow (0 cases of a growing queue). | OC-1, 10 min run | **T:** Log the queue length and the frame used for every displayed feedback. | E | FR-43, QG1 |
+| **NFR-03** | After the hold duration (FR-34) has elapsed, the next ReferencePose shall appear without a noticeable pause: at least 80 % of at least 5 test participants shall rate the transition as immediate. The hold duration itself is not counted. | OC-1 | **T:** Usability test with a rating question after the session. | E | FR-32 – FR-34, QG1 |
+| **NFR-04** | The skeleton overlay shall move smoothly without visible stutter: at least 80 % of at least 5 test participants shall rate the overlay as smooth. | OC-1, 10 min practice session | **T:** Usability test with a rating question after the session. | E | FR-27, FR-28, FR-43, QG1, OI-03 |
+| **NFR-05** | Processing shall keep up with the camera so that no held ReferencePose is missed because of slow processing: for the same annotated recordings, live-speed replay and frame-by-frame offline processing shall give the same match result for 100 % of held ReferencePoses. | OC-2 | **T:** Replay the recordings at camera speed and offline; compare the match results. | E | FR-27, FR-28, FR-34, FR-43, QG1, OI-03 |
 | **NFR-06** | The processed frame rate in the last minute of a 10 min session shall be at least 90 % of the rate in the first minute (no thermal slow-down). 10 min corresponds to about 3 repetitions of a 3 min Dance Routine. | OC-1, 10 min run | **T:** Compare mean fps of minute 1 and minute 10. | C | FR-27, FR-43, QG1 |
 | **NFR-07** | The extraction of ReferencePoses shall take at most 2 times the video duration (at most 120 s for a 60 s video, 1080p, 30 fps). | OC-1, once per video | **T:** Timed runs with 3 reference videos. | C | FR-08 – FR-10, FR-15 |
 | **NFR-08** | During extraction the progress display shall update at least once per second. | OC-1 | **T:** Log update timestamps during 3 extractions. | C | FR-12 |
@@ -154,7 +156,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 
 | ID | Conflict | Resolution proposal |
 | :---- | :---- | :---- |
-| **NC-01** | **Latency vs. robustness:** smoothing of landmarks (FR-29) reduces jitter (NFR-20) but adds delay (NFR-01, NFR-03). | Fix a smoothing delay budget (for example at most 50 ms of the 100 ms in NFR-01) and test both together in the spike. |
+| **NC-01** | **Latency vs. robustness:** smoothing of landmarks (FR-29) reduces jitter (NFR-20) but adds delay (NFR-01, NFR-03). | Choose the smoothing strength so that the overlay is still rated as without noticeable delay (NFR-01) and test both together in the spike. |
 | **NC-02** | **Accuracy vs. speed:** a more precise pose model improves NFR-16 – NFR-18 but costs CPU time (NFR-04 – NFR-06, NFR-13). | Choose the model variant in the spike by measuring accuracy and fps on the reference laptop. |
 | **NC-03** | **Hold duration vs. latency:** the hold duration of 0.5 s (FR-34) delays progression by design; it must not be counted as latency. | NFR-03 measures from the end of the hold. |
 | **NC-04** | **Readability vs. layout:** large text for 2 m (NFR-35) competes with camera view, target skeleton and video frame side by side (FR-32). | Test the layout at 2 m with a mock-up before the prototype. |
@@ -167,7 +169,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NG-02** | FR-40 uses colors only; color-blind Learners cannot distinguish the deviation levels. | NFR-34 | Extend FR-40 with a second cue (line style or label). |
 | **NG-03** | No maximum video length or file size for imports. | NFR-07, NFR-51 | Fix limits (assumed 5 min, 1080p) in the FR. |
 | **NG-04** | `OI-07` (key pose criterion) makes NFR-15 unverifiable. | NFR-15 | Define the criterion first (Task 4). |
-| **NG-05** | `OI-03` asked for measurable latency and fps. | FR-43 | NFR-01 – NFR-06 provide them; FR-43 should reference them. |
+| **NG-05** | `OI-03` asked for measurable latency and fps. | FR-43 | NFR-01 – NFR-06 make real-time measurable without estimated ms/fps values (decision E4); FR-43 should reference them. |
 
 ### 4.3 Revision
 
