@@ -59,7 +59,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | **NFR-16** | At the default match threshold (FR-42), correctly performed ReferencePoses shall be recognised as matched in at least 90 % of cases, and wrong poses (one joint deviating by at least 20°) shall be wrongly accepted in at most 5 % of cases. | OC-2 | **T:** Replay annotated recordings; compute recall and false-accept rate. | E | FR-34, FR-39, FR-42, QG2 |
 | **NFR-17** | The similarity score shall change by at most 5 percentage points when the Learner stands 0.5 m closer or farther or has a body height between 150 and 200 cm (normalisation). | OC-2 with variant recordings | **T:** Compare scores for variant recordings of the same pose. | E | FR-29, FR-30, QG2 |
 | **NFR-18** | The body part shown as deviating (color, textual hint) shall be the actually deviating joint in at least 85 % of cases for deviations of at least 20°. | OC-2, real and synthetic deviations | **T:** Compare the reported body part with the annotated one. | C | FR-40, FR-41 |
-| **NFR-19** | The timing feedback (early / on time / late) shall classify the timing error with a resolution of 100 ms; deviations within ±200 ms shall be shown as "on time". | OC-2 | **T:** Recordings with known time offsets (±100, ±300, ±500 ms). | O | FR-45 |
+| ~~NFR-19~~ | *Withdrawn (decision E3): timing feedback (`FR-45`) is out of scope.* | – | – | – | FR-45 |
 
 ### 2.3 Reliability and robustness (`QG2`)
 
@@ -141,7 +141,7 @@ It replaces the placeholder values that the FR document leaves to `non-functiona
 | 2.4 Calibrate (FR-20 – FR-26) | NFR-11, NFR-12, NFR-26, NFR-30, NFR-32, NFR-42, NFR-43, NFR-50 |
 | 2.5 Practice (FR-27 – FR-38) | NFR-01 – NFR-06, NFR-13, NFR-17, NFR-20 – NFR-25, NFR-34, NFR-35 |
 | 2.6 Feedback (FR-39 – FR-44) | NFR-01, NFR-02, NFR-16, NFR-18, NFR-20, NFR-21, NFR-31, NFR-33, NFR-34, NFR-35 |
-| 2.7 Timing (FR-45) | NFR-19 |
+| 2.7 Timing (FR-45, withdrawn) | NFR-19 (withdrawn) |
 | 2.8 Control (FR-46 – FR-51) | NFR-10, NFR-36 |
 | 2.9 Local (FR-52, FR-53) | NFR-37 – NFR-40 |
 | 2.10 Extensibility (FR-55, FR-56) | NFR-41 – NFR-43 |

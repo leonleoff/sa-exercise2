@@ -111,13 +111,13 @@ This document lists the functional requirements of **Dance Teacher** according t
 | ✓ **FR-43** | The system shall update the displayed feedback continuously while the Learner moves. | E | UC6, G2.3, QG1 | D |
 | ✓ **FR-44** | The system shall suppress corrective feedback and show a tracking-quality hint when the landmark confidence of relevant body parts is below the visibility threshold. | E | UC6, G2.2, QG2 | T |
 
-### 2.7 Receive Timing Feedback (`UC7`)
+### 2.7 Receive Timing Feedback (`UC7`, removed)
 
 | ID | Requirement | Prio | Trace | V |
 | :--- | :--- | :---: | :--- | :---: |
-| **FR-45** | The system shall compare the timing of the Learner's movement with the timing of the ReferenceVideo and display visual timing feedback (e.g. early / on time / late). | O | UC7 | T |
+| ~~FR-45~~ | *Withdrawn (decision E3): timing feedback is out of scope (future work). In Pose-by-Pose progression the Learner holds each pose until it is matched, so there is no rhythm to compare.* | – | UC7 | – |
 
-> **Note:** `UC7` is marked as uncertain in the use case diagram and has no supporting goal in the goal model. See open issue `OI-01`.
+> **Note:** `UC7` is removed from the use case model (decision E3). See open issue `OI-01`.
 
 ### 2.8 Control Practice Playback (e.g. Using a controller / presenter) (`UC8`)
 
@@ -159,7 +159,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 | UC4 Calibrate Camera Setup | FR-20 – FR-26 |
 | UC5 Practice Dance Routine Step-by-Step | FR-25, FR-27 – FR-39, FR-51 |
 | UC6 Receive Real-Time Pose Feedback | FR-39 – FR-44 |
-| UC7 Receive Timing Feedback | FR-45 |
+| UC7 Receive Timing Feedback (removed, E3) | – |
 | UC8 Control Practice Playback | FR-46 – FR-51 |
 
 ### 3.2 Goal → Requirements
@@ -183,7 +183,7 @@ This document lists the functional requirements of **Dance Teacher** according t
 
 | ID | Issue | Affected | Proposal |
 | :--- | :--- | :--- | :--- |
-| **OI-01** | **UC7 (timing feedback) and UC8 (playback control) have no supporting goal** in the goal model, and the goal model has no beat or timing concept. | FR-45, FR-46 – FR-51 | Either add a goal (e.g. "Support Rhythm/Timing" under `G2` or `G3`) or drop UC7. Goal model revision trigger 1 applies. |
+| **OI-01** | **UC7 (timing feedback) and UC8 (playback control) have no supporting goal** in the goal model, and the goal model has no beat or timing concept. | FR-45, FR-46 – FR-51 | **UC7: decided (E3):** removed, `FR-45` withdrawn. **UC8:** still open, add a supporting goal. Goal model revision trigger 1 applies. |
 | **OI-02** | **UC4 (calibration) has no explicit goal**; it is closest to `G2.2`. | FR-20 – FR-26 | Add a sub-goal "Validate Camera Setup" under `G2.2` or document the mapping to `G2.2`. |
 | **OI-03** | **"Real-time" is questioned** in the use case notes. Goal model quality goal `QG1` (Fast Feedback) has no measurable value yet. | FR-39, FR-43 | Define measurable latency/FPS in `non-functional.md` (Task 8) and keep FR-43 consistent with it. |
 | **OI-04** | **Skipping vs. matching:** `G3.1` says the system advances *only after* a pose is matched, while `UC8` allows skipping. | FR-34, FR-48 | Clarify that the manual skip is an explicit Learner decision and the only exception. Reflected in FR-48 as `C`; to be validated. |

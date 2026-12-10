@@ -20,15 +20,16 @@ This document defines the conceptual domain model and glossary for **Dance Teach
 | **LearnerPose** | Pose of the learner estimated from one camera frame. |
 | **PracticeSession** | One practice run of a Learner with a Dance Routine and a learning mode. |
 | **Comparison** | Result of comparing a normalized LearnerPose with the current ReferencePose, with similarity score and match decision. |
-| **Deviation** | Difference in one joint (position or timing) between LearnerPose and ReferencePose. |
+| **Deviation** | Difference in the position of one joint between LearnerPose and ReferencePose. |
 | **Feedback** | Correction or similarity information shown to the learner, such as the skeleton overlay and hints. |
 | **Camera** | *TODO: Added in the latest diagram version (`domain-model.drawio`); add definition.* |
 | **CameraFrame** | *TODO: Added in the latest diagram version (`domain-model.drawio`); add definition.* |
-| **JointType, DeviationKind, FeedbackKind, SessionState** | Enumerations with the allowed values for joint, deviation kind (`position` or `timing`), feedback kind (`correction`, `similarity`, tracking hint) and session state (`running`, `paused`, `finished`). |
+| **JointType, DeviationKind, FeedbackKind, SessionState** | Enumerations with the allowed values for joint, deviation kind (`position`), feedback kind (`correction`, `similarity`, tracking hint) and session state (`running`, `paused`, `finished`). |
 
 ## 3. Open Issues / Revision Notes
 
 - *TODO:* Update the diagram (`domain-model.drawio`, re-export PDF) to the terminology decisions E1b–E1d: `Routine` → `DanceRoutine`, remove `ReferencePoseFile` and `KeyPose` (compare against `ReferencePose`), see [`../traceability/traceability-matrix.md`](../traceability/traceability-matrix.md).
+- *TODO:* Remove the value `timing` from `DeviationKind` in the diagram (decision E3).
 - *TODO:* Add definitions for `Camera` and `CameraFrame` to the glossary above.
 - *TODO:* Check alignment between diagram attributes and glossary definitions (e.g. `Keypoint` confidence value, `ReferencePose` index/tolerance, `FeedbackKind` tracking hint, ReferencePose detection criterion — see `OI-07` in [`../requirements/functional.md`](../requirements/functional.md)).
 - *TODO:* Document key domain constraints and business rules (required by Exercise Sheet 2, Task 4).

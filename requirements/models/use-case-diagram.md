@@ -11,6 +11,7 @@ This document summarizes the UML use case diagram and the main use cases of **Da
 
 > **Open Design Notes:**
 > - Remove the actor `Video Platform?` from the diagram: import by URL is out of scope (decision E2).
+> - Remove `UC7: Receive Timing Feedback` from the diagram (decision E3).
 > - Maybe remove the real-time aspect?
 > - Maybe change the pausing due to HCI problems?
 > - Rename actor `User` to `Learner` and update the use case names `UC3`/`UC5` in the diagram (terminology decisions E1a/E1b, see `OI-05` in [`../requirements/functional.md`](../requirements/functional.md)).
@@ -39,8 +40,8 @@ Learner follows the ReferencePoses chronologically with the reference video on o
 The system compares the LearnerPose with the active ReferencePose and provides feedback (e.g. similarity) with colors and maybe text. *(Included by `UC5`.)*  
 → Detailed specification: [`../use-cases/use-case-specification-3.md`](../use-cases/use-case-specification-3.md) *(TODO)*
 
-### UC7: Receive Timing Feedback
-*(Not sure if we implement it.)* The system compares the beat from the Learner's dance with the beat in the target video and provides visual feedback. *(Extends `UC5`.)*
+### UC7: Receive Timing Feedback (removed)
+*Removed (decision E3):* comparing the Learner's rhythm with the ReferenceVideo does not fit Pose-by-Pose progression, where the Learner holds each pose until it is matched. Kept as future work.
 
 ### UC8: Control Practice Playback
 The Learner can control the practice session (e.g. pausing, repeating, skipping). *(Extends `UC5`.)*
