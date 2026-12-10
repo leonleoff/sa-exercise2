@@ -12,7 +12,6 @@ This document summarizes the UML use case diagram and the main use cases of **Da
 > **Open Design Notes:**
 > - Remove the actor `Video Platform?` from the diagram: import by URL is out of scope (decision E2).
 > - Remove `UC7: Receive Timing Feedback` from the diagram (decision E3).
-> - Maybe remove the real-time aspect?
 > - Maybe change the pausing due to HCI problems?
 > - Rename actor `User` to `Learner` and update the use case names `UC3`/`UC5` in the diagram (terminology decisions E1a/E1b, see `OI-05` in [`../requirements/functional.md`](../requirements/functional.md)).
 > - Detailed textual specifications planned for: Import (`UC1`), Practice (`UC5`), Receive Feedback (`UC6`).

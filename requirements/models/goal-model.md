@@ -12,7 +12,7 @@ This goal model defines the objectives, quality goals, refinements, architectura
 ### Scope Boundaries
 
 - **In Scope:** Solo practice of short dance routines using a fixed webcam with the learner's full body visible, local execution on a single laptop, `ReferencePose` extraction from an uploaded `ReferenceVideo`, real-time skeleton overlay and pose comparison, and sequential *Pose-by-Pose* progression.
-- **Out of Scope:** Machine-learning model training, partner dancing, multi-camera setups, and detailed grading of dance technique.
+- **Out of Scope:** Machine-learning model training, partner dancing, multi-camera setups or a smartphone as camera (future work), and detailed grading of dance technique.
 
 ## 2. Actors & Strategic Dependencies
 
