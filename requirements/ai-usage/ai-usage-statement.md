@@ -18,11 +18,11 @@ From this we derived the rule: **AI suggests and checks, the team decides and ve
 
 | Task | AI Usage | Model (plan) | Rationale |
 | :--- | :--- | :--- | :--- |
-| 2 – Stakeholder Analysis | Partial | GPT-6.2 Sol | Team brainstorms stakeholders and conflicts, rates importance and influence. Model digitizes sketch |
+| 2 – Stakeholder Analysis | Partial | GPT-6.2 Sol | Team brainstorms stakeholders and conflicts and rates importance and influence; the AI model digitizes the sketch. |
 | 3 – Requirements Sources | Partial | DeepSeek V4.1 Flash | Find candidate sources, standards and laws; every source is checked by the team. |
-| 4 – Domain Model | Partial | Claude Opus 5.5 | Team brainstorm concepts and relationships; the builds the class model; the Ai model fixes the terminology. |
-| 5 – Goal Model | Partial | GPT-6.2 Sol | Team brainstorm goals from the PIBA; the team builds the model; the Ai model refines and checks the AND/OR refinements. |
-| 6 – Use Case Model | Partial | Claude Opus 5.5 | Team brainstorms use cases and alternative flows; the team writes them; the Ai model checks them against the FRs. |
+| 4 – Domain Model | Partial | Claude Opus 5.5 | Team brainstorms concepts and relationships; the team builds the class model; the AI model fixes the terminology. |
+| 5 – Goal Model | Partial | GPT-6.2 Sol | Team brainstorms goals from the PIBA; the team builds the model; the AI model refines and checks the AND/OR refinements. |
+| 6 – Use Case Model | Partial | Claude Opus 5.5 | Team brainstorms use cases and alternative flows; the team writes them; the AI model checks them against the FRs. |
 | 7 – Functional Requirements | Partial | GPT-6.2 Sol | Improve the wording so that each requirement is verifiable; the team derives the requirements from goals and use cases. |
 | 8 – Non-Functional Requirements | Partial | GPT-6.2 Sol | Find quality attributes and acceptance criteria; the team decides which characteristics matter. |
 | 9 – Verification and Validation | Partial | Claude Opus 5.5 | Independent review for inconsistencies; validation itself is done with real stakeholders. |
@@ -32,7 +32,7 @@ From this we derived the rule: **AI suggests and checks, the team decides and ve
 ### 1.3 Responsible use principles
 
 - AI is used as an assistant. All generated content is reviewed by the team, and every requirement can be explained by the team.
-- No personal data is sent to AI providers. Survey answers were anonymised before any AI processing (no names, IDs, timestamps or per-person rows; free text paraphrased).
+- No personal data was sent to AI providers. The survey was anonymous and collected no names or contact details; before any AI-assisted step, IDs and timestamps were also removed. The deliverables report only counts and paraphrased free text.
 - Statements taken from external sources are checked against the source itself, not against the AI's summary.
 
 ---
@@ -46,7 +46,7 @@ The team took all decisions and is responsible for the content of every artifact
 | **Brainstorming** | AI tools as planned in section 1.2 (ChatGPT, Claude, DeepSeek) | Collected ideas and alternatives for the PIBA, stakeholders, candidate sources, goals, use cases and requirements, and possible ways to resolve the open points after the survey. | The team discussed the ideas and chose what to use; all decisions are recorded in the decision log (E1 – E14, traceability matrix). Ideas the team could not justify were dropped. |
 | **Improving texts** | AI tools as planned in section 1.2; Claude Code (Anthropic, Claude Opus 5.5) for the final version | Improved the wording of all texts, made the terminology consistent and applied our decisions in the same way in every file. | Every change was reviewed by the team (review marks, Git diff). Traces were checked with a script (traceability matrix, section 1.3). |
 | **Layout** | Antigravity; Claude Code (Anthropic, Claude Opus 5.5) | Converted the `.docx` drafts to Markdown and sorted them into the folder structure, drew our domain, goal and use case models in draw.io, and laid out the consolidated PDF. | Converted files compared with the originals; diagrams compared with our models. |
-| **Survey table** | Claude Code (Anthropic, Claude Opus 5.5) | Turned the anonymised survey summary into the results table of the V&V report. | Numbers checked against the anonymised summary; only anonymised data was used. |
+| **Survey counts** | Claude Code (Anthropic, Claude Opus 5.5) | Counted the anonymous answers (without IDs and timestamps) and formatted the counts as the results table of the V&V report. | The team checked the counts against the export and drew the conclusions itself; the export stays with the team and is not part of the deliverables. |
 | **Comparison draft** (not submitted) | Google Gemini | Generated a draft of a consolidated specification, which we used only for comparison. | Compared section by section with our artifacts (VC-07). The draft contradicted our decisions and contained false claims, so it was **not** submitted; only a few checked structures were reused (e.g. the table layout of the `UC6` specification). |
 
-**What AI did not do:** AI did not take any decisions, did not rate the stakeholders and did not answer the survey. The team chose the scope, the requirements, the priorities and the resolutions of all conflicts and open points, and can explain every requirement.
+**What AI did not do:** AI did not take any decisions, did not rate the stakeholders, did not answer the survey and did not decide what the survey results mean for the requirements (decisions E13, E14). The team chose the scope, the requirements, the priorities and the resolutions of all conflicts and open points, and can explain every requirement.

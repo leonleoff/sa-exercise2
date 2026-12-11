@@ -24,7 +24,7 @@ This folder follows the deliverable structure of Exercise Sheet 2 (Task 11). All
 | `README.md` | Project overview, folder descriptions and navigation (this file). |
 | `requirements-specification.pdf` | Consolidated requirements specification following IEEE Std 830-1998, containing all artifacts below. |
 | `stakeholders/stakeholder-table.md` | Stakeholders `SH-01` – `SH-05` with descriptions, concerns, ratings, prioritization and conflicts `SC-01` – `SC-07`. |
-| `stakeholders/stakeholder-matrix.pdf` | Importance/influence matrix of all stakeholders. |
+| `stakeholders/stakeholder-matrix.pdf` / `.drawio` | Importance/influence matrix of all stakeholders (export and editable draw.io source). |
 | `sources/requirements-sources.md` | Requirements sources beyond stakeholders (`RS-01` – `RS-13`) with description and relevance. |
 | `models/domain-model.md` | Glossary and business rules `BR-01` – `BR-09`. |
 | `models/domain-model.pdf` / `.drawio` | UML conceptual class diagram (export and editable draw.io source). |
@@ -37,7 +37,7 @@ This folder follows the deliverable structure of Exercise Sheet 2 (Task 11). All
 | `use-cases/use-case-specification-3.md` | Specification of `UC6` Receive Real-Time Pose Feedback. |
 | `requirements/functional.md` | Functional requirements `FR-01` – `FR-67` (IEEE 830; 3 withdrawn IDs are kept). |
 | `requirements/non-functional.md` | Non-functional requirements `NFR-01` – `NFR-53` with ISO/IEC 25010 selection, measurable criteria, operating context and verification (2 withdrawn IDs are kept). |
-| `validation/verification-validation-report.md` | Verification checks, survey with 10 dancers, issues, validation results, validated information vs. assumptions. |
+| `validation/verification-validation-report.md` | Verification checks, survey with 30 dancers, issues, validation results, validated information vs. assumptions. |
 | `traceability/traceability-matrix.md` | Traceability goals ↔ use cases ↔ FRs ↔ NFRs, coverage check, changelog and decision log (`E1a` – `E14`). |
 | `ai-usage/ai-usage-statement.md` | Planned and actual AI use, purposes and verification. |
 
