@@ -2,7 +2,7 @@
 
 ## 1. Rating Scales
 
-Each stakeholder is rated on two axes from 1 (low) to 5 (high). The values were agreed in the team; the matrix is shown in [`stakeholder-matrix.pdf`](stakeholder-matrix.pdf).
+Each stakeholder is rated on two axes from 1 (low) to 5 (high). The values were agreed in the team; the matrix is shown in [`stakeholder-matrix.pdf`](stakeholder-matrix.pdf) (editable source: [`stakeholder-matrix.drawio`](stakeholder-matrix.drawio)).
 
 - **Importance:** how much the success of the product depends on meeting the stakeholder's concerns.
 - **Influence:** how much power the stakeholder has over scope, requirements and acceptance of the project.

@@ -24,7 +24,7 @@ This folder follows the deliverable structure of Exercise Sheet 2 (Task 11). All
 | `README.md` | Project overview, folder descriptions and navigation (this file). |
 | `requirements-specification.pdf` | Consolidated requirements specification following IEEE Std 830-1998, containing all artifacts below. |
 | `stakeholders/stakeholder-table.md` | Stakeholders `SH-01` – `SH-05` with descriptions, concerns, ratings, prioritization and conflicts `SC-01` – `SC-07`. |
-| `stakeholders/stakeholder-matrix.pdf` | Importance/influence matrix of all stakeholders. |
+| `stakeholders/stakeholder-matrix.pdf` / `.drawio` | Importance/influence matrix of all stakeholders (export and editable draw.io source). |
 | `sources/requirements-sources.md` | Requirements sources beyond stakeholders (`RS-01` – `RS-13`) with description and relevance. |
 | `models/domain-model.md` | Glossary and business rules `BR-01` – `BR-09`. |
 | `models/domain-model.pdf` / `.drawio` | UML conceptual class diagram (export and editable draw.io source). |
