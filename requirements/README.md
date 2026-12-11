@@ -37,7 +37,7 @@ This folder follows the deliverable structure of Exercise Sheet 2 (Task 11). All
 | `use-cases/use-case-specification-3.md` | Specification of `UC6` Receive Real-Time Pose Feedback. |
 | `requirements/functional.md` | Functional requirements `FR-01` – `FR-67` (IEEE 830; 3 withdrawn IDs are kept). |
 | `requirements/non-functional.md` | Non-functional requirements `NFR-01` – `NFR-53` with ISO/IEC 25010 selection, measurable criteria, operating context and verification (2 withdrawn IDs are kept). |
-| `validation/verification-validation-report.md` | Verification checks, survey with 10 dancers, issues, validation results, validated information vs. assumptions. |
+| `validation/verification-validation-report.md` | Verification checks, survey with 30 dancers, issues, validation results, validated information vs. assumptions. |
 | `traceability/traceability-matrix.md` | Traceability goals ↔ use cases ↔ FRs ↔ NFRs, coverage check, changelog and decision log (`E1a` – `E14`). |
 | `ai-usage/ai-usage-statement.md` | Planned and actual AI use, purposes and verification. |
 
